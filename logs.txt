@@ -1,0 +1,995 @@
+
+==> Audit <==
+┌────────────┬─────────────────────────────────────────────────────────────────────┬──────────┬─────────────┬─────────┬─────────────────────┬─────────────────────┐
+│  COMMAND   │                                ARGS                                 │ PROFILE  │    USER     │ VERSION │     START TIME      │      END TIME       │
+├────────────┼─────────────────────────────────────────────────────────────────────┼──────────┼─────────────┼─────────┼─────────────────────┼─────────────────────┤
+│ start      │ --driver=docker                                                     │ minikube │ storyteller │ v1.39.0 │ 27 Sep 26 12:38 +06 │ 27 Sep 26 12:40 +06 │
+│ start      │                                                                     │ minikube │ storyteller │ v1.39.0 │ 27 Sep 26 17:37 +06 │ 27 Sep 26 17:37 +06 │
+│ image      │ ls                                                                  │ minikube │ storyteller │ v1.39.0 │ 27 Sep 26 17:52 +06 │ 27 Sep 26 17:52 +06 │
+│ image      │ load basicapi-app:latest                                            │ minikube │ storyteller │ v1.39.0 │ 27 Sep 26 18:04 +06 │                     │
+│ image      │ load basicapi-app:latest                                            │ minikube │ storyteller │ v1.39.0 │ 27 Sep 26 18:04 +06 │ 27 Sep 26 18:05 +06 │
+│ image      │ ls                                                                  │ minikube │ storyteller │ v1.39.0 │ 27 Sep 26 18:06 +06 │ 27 Sep 26 18:06 +06 │
+│ start      │ --driver=docker                                                     │ minikube │ storyteller │ v1.39.0 │ 28 Sep 26 11:22 +06 │                     │
+│ delete     │                                                                     │ minikube │ storyteller │ v1.39.0 │ 28 Sep 26 11:33 +06 │ 28 Sep 26 11:33 +06 │
+│ start      │ --driver=docker                                                     │ minikube │ storyteller │ v1.39.0 │ 28 Sep 26 11:33 +06 │ 28 Sep 26 11:34 +06 │
+│ start      │                                                                     │ minikube │ storyteller │ v1.39.0 │ 28 Sep 26 11:35 +06 │ 28 Sep 26 11:35 +06 │
+│ image      │ load helloworld-helloapi                                            │ minikube │ storyteller │ v1.39.0 │ 28 Sep 26 11:36 +06 │ 28 Sep 26 11:36 +06 │
+│ start      │                                                                     │ minikube │ storyteller │ v1.39.0 │ 28 Sep 26 11:44 +06 │ 28 Sep 26 11:44 +06 │
+│ docker-env │                                                                     │ minikube │ storyteller │ v1.39.0 │ 28 Sep 26 11:44 +06 │ 28 Sep 26 11:44 +06 │
+│ service    │ basicapi-service --url                                              │ minikube │ storyteller │ v1.39.0 │ 28 Sep 26 11:54 +06 │                     │
+│ start      │                                                                     │ minikube │ storyteller │ v1.39.0 │ 28 Sep 26 12:02 +06 │ 28 Sep 26 12:02 +06 │
+│ image      │ load -                                                              │ minikube │ storyteller │ v1.39.0 │ 28 Sep 26 12:10 +06 │ 28 Sep 26 12:10 +06 │
+│ image      │ load helloapi:latest                                                │ minikube │ storyteller │ v1.39.0 │ 28 Sep 26 12:11 +06 │ 28 Sep 26 12:11 +06 │
+│ image      │ ls                                                                  │ minikube │ storyteller │ v1.39.0 │ 28 Sep 26 12:12 +06 │ 28 Sep 26 12:12 +06 │
+│ service    │ basicapi-service --url                                              │ minikube │ storyteller │ v1.39.0 │ 28 Sep 26 12:13 +06 │ 28 Sep 26 12:13 +06 │
+│ start      │                                                                     │ minikube │ storyteller │ v1.39.0 │ 01 Nov 26 15:46 +06 │                     │
+│ start      │                                                                     │ minikube │ storyteller │ v1.39.0 │ 01 Nov 26 15:53 +06 │                     │
+│ delete     │                                                                     │ minikube │ storyteller │ v1.27.1 │ 01 Nov 26 15:54 +06 │ 01 Nov 26 15:54 +06 │
+│ start      │                                                                     │ minikube │ storyteller │ v1.39.0 │ 01 Nov 26 15:59 +06 │                     │
+│ start      │ --driver=docker                                                     │ minikube │ storyteller │ v1.39.0 │ 01 Nov 26 15:59 +06 │ 01 Nov 26 16:00 +06 │
+│ image      │ ls                                                                  │ minikube │ storyteller │ v1.39.0 │ 01 Nov 26 16:02 +06 │ 01 Nov 26 16:02 +06 │
+│ image      │ load helpdesk-lite-laravel-app:latest                               │ minikube │ storyteller │ v1.39.0 │ 01 Nov 26 16:02 +06 │ 01 Nov 26 16:02 +06 │
+│ service    │ helpdesk-lite-laravel-app:latest --url                              │ minikube │ storyteller │ v1.39.0 │ 01 Nov 26 16:47 +06 │                     │
+│ service    │ helpdesk-lite-laravel-app --url                                     │ minikube │ storyteller │ v1.39.0 │ 01 Nov 26 16:47 +06 │                     │
+│ image      │ ls                                                                  │ minikube │ storyteller │ v1.39.0 │ 01 Nov 26 16:47 +06 │ 01 Nov 26 16:47 +06 │
+│ service    │ helpdesk-lite-laravel-app --url                                     │ minikube │ storyteller │ v1.39.0 │ 01 Nov 26 16:49 +06 │                     │
+│ image      │ load helpdesk-lite-laravel-app:latest                               │ minikube │ storyteller │ v1.39.0 │ 01 Nov 26 17:29 +06 │ 01 Nov 26 17:29 +06 │
+│ image      │ load helpdesk-lite-laravel-web:latest                               │ minikube │ storyteller │ v1.39.0 │ 01 Nov 26 17:29 +06 │ 01 Nov 26 17:29 +06 │
+│ image      │ load helpdesk-lite-laravel-app:dev helpdesk-lite-laravel-web:dev    │ minikube │ storyteller │ v1.39.0 │ 01 Nov 26 19:35 +06 │ 01 Nov 26 19:35 +06 │
+│ service    │ helpdesk-lite-laravel-app --url                                     │ minikube │ storyteller │ v1.39.0 │ 02 Nov 26 11:27 +06 │                     │
+│ image      │ ls                                                                  │ minikube │ storyteller │ v1.39.0 │ 02 Nov 26 11:31 +06 │ 02 Nov 26 11:31 +06 │
+│ service    │ helpdesk-lite-laravel-app --url                                     │ minikube │ storyteller │ v1.39.0 │ 02 Nov 26 11:31 +06 │                     │
+│ service    │ helpdesk-lite-laravel-app:latest --url                              │ minikube │ storyteller │ v1.39.0 │ 02 Nov 26 11:31 +06 │                     │
+│ service    │ helpdesk-lite-laravel --url                                         │ minikube │ storyteller │ v1.39.0 │ 02 Nov 26 11:32 +06 │ 02 Nov 26 11:32 +06 │
+│ service    │ helpdesk-lite-laravel-app:latest --url                              │ minikube │ storyteller │ v1.39.0 │ 02 Nov 26 11:32 +06 │                     │
+│ service    │ helpdesk-lite-laravel                                               │ minikube │ storyteller │ v1.39.0 │ 02 Nov 26 11:33 +06 │ 02 Nov 26 11:33 +06 │
+│ start      │ --driver=docker                                                     │ minikube │ storyteller │ v1.39.0 │ 09 Nov 26 19:01 +06 │                     │
+│ delete     │                                                                     │ minikube │ storyteller │ v1.39.0 │ 09 Nov 26 19:23 +06 │ 09 Nov 26 19:23 +06 │
+│ start      │ --driver=docker --kubernetes-version=v1.36.2 --cpus=2 --memory=5900 │ minikube │ storyteller │ v1.39.0 │ 09 Nov 26 19:24 +06 │ 09 Nov 26 19:26 +06 │
+│ start      │                                                                     │ minikube │ storyteller │ v1.39.0 │ 17 Nov 26 13:23 +06 │ 17 Nov 26 13:23 +06 │
+│ image      │ load helpdesk-lite-app:latest                                       │ minikube │ storyteller │ v1.39.0 │ 17 Nov 26 13:27 +06 │ 17 Nov 26 13:27 +06 │
+│ service    │ helpdesk-light-nestjs-app                                           │ minikube │ storyteller │ v1.39.0 │ 17 Nov 26 13:31 +06 │                     │
+│ service    │ helpdesk-light-nestjs-app --url                                     │ minikube │ storyteller │ v1.39.0 │ 17 Nov 26 13:31 +06 │                     │
+│ service    │ helpdesk-light-nestjs-app --url                                     │ minikube │ storyteller │ v1.39.0 │ 17 Nov 26 13:32 +06 │                     │
+│ image      │ load helpdesk-lite-app:latest                                       │ minikube │ storyteller │ v1.39.0 │ 17 Nov 26 13:37 +06 │ 17 Nov 26 13:38 +06 │
+│ service    │ helpdesk-light-nestjs-app --url                                     │ minikube │ storyteller │ v1.39.0 │ 17 Nov 26 13:41 +06 │                     │
+│ service    │ helpdesk-light-nestjs-app --url                                     │ minikube │ storyteller │ v1.39.0 │ 17 Nov 26 13:42 +06 │                     │
+└────────────┴─────────────────────────────────────────────────────────────────────┴──────────┴─────────────┴─────────┴─────────────────────┴─────────────────────┘
+
+
+==> Last Start <==
+Log file created at: 2026/11/17 13:23:24
+Running on machine: storyteller-H310M-H-2-0
+Binary: Built with gc go1.26.5 for linux/amd64
+Log line format: [IWEF]mmdd hh:mm:ss.uuuuuu threadid file:line] msg
+I1117 13:23:24.114178  179365 out.go:361] Setting OutFile to fd 1 ...
+I1117 13:23:24.114260  179365 out.go:414] isatty.IsTerminal(1) = true
+I1117 13:23:24.114262  179365 out.go:375] Setting ErrFile to fd 2...
+I1117 13:23:24.114265  179365 out.go:414] isatty.IsTerminal(2) = true
+I1117 13:23:24.114444  179365 root.go:332] Updating PATH: /home/storyteller/.minikube/bin
+I1117 13:23:24.115026  179365 out.go:369] Setting JSON to false
+I1117 13:23:24.117252  179365 start.go:134] hostinfo: {"hostname":"storyteller-H310M-H-2-0","uptime":83501,"bootTime":1794816704,"procs":339,"os":"linux","platform":"ubuntu","platformFamily":"debian","platformVersion":"24.04","kernelVersion":"7.0.0-43-generic","kernelArch":"x86_64","virtualizationSystem":"kvm","virtualizationRole":"host","hostId":"5f5d2052-e1b4-48fb-a73f-67b5fe2b7557"}
+I1117 13:23:24.117285  179365 start.go:144] virtualization: kvm host
+I1117 13:23:24.120371  179365 out.go:180] 😄  minikube v1.39.0 on Ubuntu 24.04
+I1117 13:23:24.124074  179365 notify.go:220] Checking for updates...
+I1117 13:23:24.124969  179365 config.go:187] Loaded profile config "minikube": Driver=docker, ContainerRuntime=containerd, KubernetesVersion=v1.36.2
+I1117 13:23:24.128480  179365 out.go:180] 🆕  Kubernetes 1.37.0 is now available. If you would like to upgrade, specify: --kubernetes-version=v1.37.0
+I1117 13:23:24.131271  179365 driver.go:413] Setting default libvirt URI to qemu:///system
+I1117 13:23:24.154968  179365 docker.go:126] docker version: linux-29.9.1:Docker Engine - Community
+I1117 13:23:24.155060  179365 cli_runner.go:164] Run: docker system info --format "{{json .}}"
+I1117 13:23:24.201158  179365 info.go:266] docker info: {ID:21da9ede-3eb4-4983-b0be-e7a8b1d30184 Containers:3 ContainersRunning:2 ContainersPaused:0 ContainersStopped:1 Images:6 Driver:overlayfs DriverStatus:[[driver-type io.containerd.snapshotter.v1]] SystemStatus:<nil> Plugins:{Volume:[local] Network:[bridge host ipvlan macvlan null overlay] Authorization:<nil> Log:[awslogs fluentd gcplogs gelf journald json-file local splunk syslog]} MemoryLimit:true SwapLimit:true KernelMemory:false KernelMemoryTCP:false CPUCfsPeriod:true CPUCfsQuota:true CPUShares:true CPUSet:true PidsLimit:true IPv4Forwarding:true BridgeNfIptables:false BridgeNfIP6Tables:false Debug:false NFd:45 OomKillDisable:false NGoroutines:70 SystemTime:2026-11-17 13:23:24.192036106 +0600 +06 LoggingDriver:json-file CgroupDriver:systemd NEventsListener:0 KernelVersion:7.0.0-43-generic OperatingSystem:Ubuntu 24.04.5 LTS OSType:linux Architecture:x86_64 IndexServerAddress:https://index.docker.io/v1/ RegistryConfig:{AllowNondistributableArtifactsCIDRs:[] AllowNondistributableArtifactsHostnames:[] InsecureRegistryCIDRs:[127.0.0.0/8 ::1/128] IndexConfigs:{DockerIo:{Name:docker.io Mirrors:[] Secure:true Official:true}} Mirrors:[]} NCPU:6 MemTotal:25136058368 GenericResources:<nil> DockerRootDir:/var/lib/docker HTTPProxy: HTTPSProxy: NoProxy: Name:storyteller-H310M-H-2-0 Labels:[] ExperimentalBuild:false ServerVersion:29.9.1 ClusterStore: ClusterAdvertise: Runtimes:{Runc:{Path:runc}} DefaultRuntime:runc Swarm:{NodeID: NodeAddr: LocalNodeState:inactive ControlAvailable:false Error: RemoteManagers:<nil>} LiveRestoreEnabled:false Isolation: InitBinary:docker-init ContainerdCommit:{ID:b7a25261e029d68978bbf290df0a62fc819b3c51 Expected:} RuncCommit:{ID:v1.5.2-0-g29dd3dc2 Expected:} InitCommit:{ID:de40ad0 Expected:} SecurityOptions:[name=apparmor,profile=default name=seccomp,profile=builtin name=cgroupns] ProductLicense: Warnings:<nil> ServerErrors:[] ClientInfo:{Debug:false Plugins:[map[Name:buildx Path:/usr/libexec/docker/cli-plugins/docker-buildx SchemaVersion:0.1.0 ShortDescription:Docker Buildx Vendor:Docker Inc. Version:v0.38.0] map[Name:compose Path:/usr/libexec/docker/cli-plugins/docker-compose SchemaVersion:0.1.0 ShortDescription:Docker Compose Vendor:Docker Inc. Version:v5.6.1]] Warnings:<nil>}}
+I1117 13:23:24.201223  179365 docker.go:321] overlay module found
+I1117 13:23:24.204273  179365 out.go:180] ✨  Using the docker driver based on existing profile
+I1117 13:23:24.205985  179365 start.go:315] selected driver: docker
+I1117 13:23:24.205991  179365 start.go:943] validating driver "docker" against &{Name:minikube KeepContext:false EmbedCerts:false MinikubeISO: KicBaseImage:gcr.io/k8s-minikube/kicbase:v0.0.51@sha256:4a1c825b61479e6c898851ea66f13c620aaeab6002746e95067fc2c4b38a0b24 Memory:5900 CPUs:2 DiskSize:20000 Driver:docker HyperkitVpnKitSock: HyperkitVSockPorts:[] DockerEnv:[] ContainerVolumeMounts:[] InsecureRegistry:[] RegistryMirror:[] HostOnlyCIDR:192.168.59.1/24 HypervVirtualSwitch: HypervUseExternalSwitch:false HypervExternalAdapter: KVMNetwork:default KVMQemuURI:qemu:///system KVMGPU:false KVMHidden:false KVMNUMACount:1 APIServerPort:8443 DockerOpt:[] DisableDriverMounts:false NFSShare:[] NFSSharesRoot:/nfsshares UUID: NoVTXCheck:false DNSProxy:false HostDNSResolver:true HostOnlyNicType:virtio NatNicType:virtio SSHIPAddress: SSHUser:root SSHKey: SSHPort:22 KubernetesConfig:{KubernetesVersion:v1.36.2 ClusterName:minikube Namespace:default APIServerHAVIP: APIServerName:minikubeCA APIServerNames:[] APIServerIPs:[] DNSDomain:cluster.local ContainerRuntime:containerd CRISocket: NetworkPlugin:cni FeatureGates: ServiceCIDR:10.96.0.0/12 ImageRepository: LoadBalancerStartIP: LoadBalancerEndIP: CustomIngressCert: RegistryAliases: ExtraOptions:[] ShouldLoadCachedImages:true EnableDefaultCNI:false CNI:} Nodes:[{Name: IP:192.168.49.2 Port:8443 KubernetesVersion:v1.36.2 ContainerRuntime:containerd ControlPlane:true Worker:true}] Addons:map[default-storageclass:true storage-provisioner:true] CustomAddonImages:map[] CustomAddonRegistries:map[] VerifyComponents:map[apiserver:true system_pods:true] StartHostTimeout:6m0s ScheduledStop:<nil> ExposedPorts:[] ListenAddress: Network: Subnet: MultiNodeRequested:false ExtraDisks:0 CertExpiration:26280h0m0s MountString: Mount9PVersion:9p2000.L MountGID:docker MountIP: MountMSize:262144 MountOptions:[] MountPort:0 MountType:9p MountUID:docker BinaryMirror: DisableOptimizations:false DisableMetrics:false DisableCoreDNSLog:false CustomQemuFirmwarePath: SocketVMnetClientPath: SocketVMnetPath: StaticIP: SSHAuthSock: SSHAgentPID:0 GPUs: AutoPauseInterval:1m0s Rosetta:false VmnetOffloading:false DNSServers:[] MDNS:false}
+I1117 13:23:24.206048  179365 start.go:954] status for docker: {Installed:true Healthy:true Running:false NeedsImprovement:false Error:<nil> Reason: Fix: Doc: Version:}
+I1117 13:23:24.206458  179365 cli_runner.go:164] Run: docker system info --format "{{json .}}"
+I1117 13:23:24.262392  179365 info.go:266] docker info: {ID:21da9ede-3eb4-4983-b0be-e7a8b1d30184 Containers:3 ContainersRunning:2 ContainersPaused:0 ContainersStopped:1 Images:6 Driver:overlayfs DriverStatus:[[driver-type io.containerd.snapshotter.v1]] SystemStatus:<nil> Plugins:{Volume:[local] Network:[bridge host ipvlan macvlan null overlay] Authorization:<nil> Log:[awslogs fluentd gcplogs gelf journald json-file local splunk syslog]} MemoryLimit:true SwapLimit:true KernelMemory:false KernelMemoryTCP:false CPUCfsPeriod:true CPUCfsQuota:true CPUShares:true CPUSet:true PidsLimit:true IPv4Forwarding:true BridgeNfIptables:false BridgeNfIP6Tables:false Debug:false NFd:45 OomKillDisable:false NGoroutines:70 SystemTime:2026-11-17 13:23:24.24923203 +0600 +06 LoggingDriver:json-file CgroupDriver:systemd NEventsListener:0 KernelVersion:7.0.0-43-generic OperatingSystem:Ubuntu 24.04.5 LTS OSType:linux Architecture:x86_64 IndexServerAddress:https://index.docker.io/v1/ RegistryConfig:{AllowNondistributableArtifactsCIDRs:[] AllowNondistributableArtifactsHostnames:[] InsecureRegistryCIDRs:[127.0.0.0/8 ::1/128] IndexConfigs:{DockerIo:{Name:docker.io Mirrors:[] Secure:true Official:true}} Mirrors:[]} NCPU:6 MemTotal:25136058368 GenericResources:<nil> DockerRootDir:/var/lib/docker HTTPProxy: HTTPSProxy: NoProxy: Name:storyteller-H310M-H-2-0 Labels:[] ExperimentalBuild:false ServerVersion:29.9.1 ClusterStore: ClusterAdvertise: Runtimes:{Runc:{Path:runc}} DefaultRuntime:runc Swarm:{NodeID: NodeAddr: LocalNodeState:inactive ControlAvailable:false Error: RemoteManagers:<nil>} LiveRestoreEnabled:false Isolation: InitBinary:docker-init ContainerdCommit:{ID:b7a25261e029d68978bbf290df0a62fc819b3c51 Expected:} RuncCommit:{ID:v1.5.2-0-g29dd3dc2 Expected:} InitCommit:{ID:de40ad0 Expected:} SecurityOptions:[name=apparmor,profile=default name=seccomp,profile=builtin name=cgroupns] ProductLicense: Warnings:<nil> ServerErrors:[] ClientInfo:{Debug:false Plugins:[map[Name:buildx Path:/usr/libexec/docker/cli-plugins/docker-buildx SchemaVersion:0.1.0 ShortDescription:Docker Buildx Vendor:Docker Inc. Version:v0.38.0] map[Name:compose Path:/usr/libexec/docker/cli-plugins/docker-compose SchemaVersion:0.1.0 ShortDescription:Docker Compose Vendor:Docker Inc. Version:v5.6.1]] Warnings:<nil>}}
+I1117 13:23:24.262976  179365 cni.go:83] Creating CNI manager for ""
+I1117 13:23:24.263012  179365 cni.go:142] "docker" driver + "containerd" runtime found, recommending kindnet
+I1117 13:23:24.263343  179365 start.go:359] cluster config:
+{Name:minikube KeepContext:false EmbedCerts:false MinikubeISO: KicBaseImage:gcr.io/k8s-minikube/kicbase:v0.0.51@sha256:4a1c825b61479e6c898851ea66f13c620aaeab6002746e95067fc2c4b38a0b24 Memory:5900 CPUs:2 DiskSize:20000 Driver:docker HyperkitVpnKitSock: HyperkitVSockPorts:[] DockerEnv:[] ContainerVolumeMounts:[] InsecureRegistry:[] RegistryMirror:[] HostOnlyCIDR:192.168.59.1/24 HypervVirtualSwitch: HypervUseExternalSwitch:false HypervExternalAdapter: KVMNetwork:default KVMQemuURI:qemu:///system KVMGPU:false KVMHidden:false KVMNUMACount:1 APIServerPort:8443 DockerOpt:[] DisableDriverMounts:false NFSShare:[] NFSSharesRoot:/nfsshares UUID: NoVTXCheck:false DNSProxy:false HostDNSResolver:true HostOnlyNicType:virtio NatNicType:virtio SSHIPAddress: SSHUser:root SSHKey: SSHPort:22 KubernetesConfig:{KubernetesVersion:v1.36.2 ClusterName:minikube Namespace:default APIServerHAVIP: APIServerName:minikubeCA APIServerNames:[] APIServerIPs:[] DNSDomain:cluster.local ContainerRuntime:containerd CRISocket: NetworkPlugin:cni FeatureGates: ServiceCIDR:10.96.0.0/12 ImageRepository: LoadBalancerStartIP: LoadBalancerEndIP: CustomIngressCert: RegistryAliases: ExtraOptions:[] ShouldLoadCachedImages:true EnableDefaultCNI:false CNI:} Nodes:[{Name: IP:192.168.49.2 Port:8443 KubernetesVersion:v1.36.2 ContainerRuntime:containerd ControlPlane:true Worker:true}] Addons:map[default-storageclass:true storage-provisioner:true] CustomAddonImages:map[] CustomAddonRegistries:map[] VerifyComponents:map[apiserver:true system_pods:true] StartHostTimeout:6m0s ScheduledStop:<nil> ExposedPorts:[] ListenAddress: Network: Subnet: MultiNodeRequested:false ExtraDisks:0 CertExpiration:26280h0m0s MountString: Mount9PVersion:9p2000.L MountGID:docker MountIP: MountMSize:262144 MountOptions:[] MountPort:0 MountType:9p MountUID:docker BinaryMirror: DisableOptimizations:false DisableMetrics:false DisableCoreDNSLog:false CustomQemuFirmwarePath: SocketVMnetClientPath: SocketVMnetPath: StaticIP: SSHAuthSock: SSHAgentPID:0 GPUs: AutoPauseInterval:1m0s Rosetta:false VmnetOffloading:false DNSServers:[] MDNS:false}
+I1117 13:23:24.265579  179365 out.go:180] 👍  Starting "minikube" primary control-plane node in "minikube" cluster
+I1117 13:23:24.268429  179365 cache.go:135] Beginning downloading kic base image for docker with containerd
+I1117 13:23:24.270673  179365 out.go:180] 🚜  Pulling base image v0.0.51 ...
+I1117 13:23:24.272551  179365 image.go:82] Checking for gcr.io/k8s-minikube/kicbase:v0.0.51@sha256:4a1c825b61479e6c898851ea66f13c620aaeab6002746e95067fc2c4b38a0b24 in local docker daemon
+I1117 13:23:24.272836  179365 preload.go:187] Checking if preload exists for k8s version v1.36.2 and runtime containerd
+I1117 13:23:24.272874  179365 preload.go:202] Found local preload: /home/storyteller/.minikube/cache/preloaded-tarball/preloaded-images-k8s-v18-v1.36.2-containerd-overlay2-amd64.tar.lz4
+I1117 13:23:24.272879  179365 cache.go:66] Caching tarball of preloaded images
+I1117 13:23:24.273062  179365 preload.go:250] Found /home/storyteller/.minikube/cache/preloaded-tarball/preloaded-images-k8s-v18-v1.36.2-containerd-overlay2-amd64.tar.lz4 in cache, skipping download
+I1117 13:23:24.273070  179365 cache.go:69] Finished verifying existence of preloaded tar for v1.36.2 on containerd
+I1117 13:23:24.273131  179365 profile.go:144] Saving config to /home/storyteller/.minikube/profiles/minikube/config.json ...
+I1117 13:23:24.362009  179365 cache.go:164] Downloading gcr.io/k8s-minikube/kicbase:v0.0.51@sha256:4a1c825b61479e6c898851ea66f13c620aaeab6002746e95067fc2c4b38a0b24 to local cache
+I1117 13:23:24.362100  179365 image.go:66] Checking for gcr.io/k8s-minikube/kicbase:v0.0.51@sha256:4a1c825b61479e6c898851ea66f13c620aaeab6002746e95067fc2c4b38a0b24 in local cache directory
+I1117 13:23:24.362439  179365 image.go:69] Found gcr.io/k8s-minikube/kicbase:v0.0.51@sha256:4a1c825b61479e6c898851ea66f13c620aaeab6002746e95067fc2c4b38a0b24 in local cache directory, skipping pull
+I1117 13:23:24.362442  179365 image.go:138] gcr.io/k8s-minikube/kicbase:v0.0.51@sha256:4a1c825b61479e6c898851ea66f13c620aaeab6002746e95067fc2c4b38a0b24 exists in cache, skipping pull
+I1117 13:23:24.362449  179365 cache.go:167] successfully saved gcr.io/k8s-minikube/kicbase:v0.0.51@sha256:4a1c825b61479e6c898851ea66f13c620aaeab6002746e95067fc2c4b38a0b24 as a tarball
+I1117 13:23:24.362452  179365 cache.go:177] Loading gcr.io/k8s-minikube/kicbase:v0.0.51@sha256:4a1c825b61479e6c898851ea66f13c620aaeab6002746e95067fc2c4b38a0b24 from local cache
+I1117 13:23:33.080568  179365 cache.go:179] successfully loaded and using gcr.io/k8s-minikube/kicbase:v0.0.51@sha256:4a1c825b61479e6c898851ea66f13c620aaeab6002746e95067fc2c4b38a0b24 from cached tarball
+I1117 13:23:33.080592  179365 cache.go:241] Successfully downloaded all kic artifacts
+I1117 13:23:33.080626  179365 start.go:361] acquireMachinesLock for minikube: {Name:mk345a09d8e1307f738e06e33551fd3e4e03136d Timeout:10m0s Delay:500ms}
+I1117 13:23:33.080695  179365 start.go:365] duration metric: took 54.242µs to acquireMachinesLock for "minikube"
+I1117 13:23:33.080705  179365 start.go:95] Skipping create...Using existing machine configuration
+I1117 13:23:33.080967  179365 fix.go:53] fixHost starting: 
+I1117 13:23:33.081355  179365 cli_runner.go:164] Run: docker container inspect minikube --format={{.State.Status}}
+I1117 13:23:33.097892  179365 fix.go:111] recreateIfNeeded on minikube: state=Stopped err=<nil>
+I1117 13:23:33.102020  179365 out.go:253] 🔄  Restarting existing docker container for "minikube" ...
+I1117 13:23:33.102800  179365 cli_runner.go:164] Run: docker start minikube
+I1117 13:23:33.344514  179365 cli_runner.go:164] Run: docker container inspect minikube --format={{.State.Status}}
+I1117 13:23:33.360452  179365 kic.go:430] container "minikube" state is running.
+I1117 13:23:33.361587  179365 cli_runner.go:164] Run: docker container inspect -f "{{range .NetworkSettings.Networks}}{{.IPAddress}},{{.GlobalIPv6Address}}{{end}}" minikube
+I1117 13:23:33.379298  179365 profile.go:144] Saving config to /home/storyteller/.minikube/profiles/minikube/config.json ...
+I1117 13:23:33.379433  179365 machine.go:96] provisionDockerMachine start ...
+I1117 13:23:33.379498  179365 cli_runner.go:164] Run: docker container inspect -f "'{{(index (index .NetworkSettings.Ports "22/tcp") 0).HostPort}}'" minikube
+I1117 13:23:33.397422  179365 main.go:144] libmachine: Using SSH client type: native
+I1117 13:23:33.398460  179365 main.go:144] libmachine: &{{{<nil> 0 [] [] []} docker [0x923d20] 0x926ac0 <nil>  [] 0s <nil>} 127.0.0.1 32768 <nil> <nil>}
+I1117 13:23:33.398471  179365 main.go:144] libmachine: About to run SSH command:
+hostname
+I1117 13:23:33.399249  179365 main.go:144] libmachine: Error dialing TCP: ssh: handshake failed: read tcp 127.0.0.1:42184->127.0.0.1:32768: read: connection reset by peer
+I1117 13:23:36.527195  179365 main.go:144] libmachine: SSH cmd err, output: <nil>: minikube
+
+I1117 13:23:36.527207  179365 ubuntu.go:182] provisioning hostname "minikube"
+I1117 13:23:36.527264  179365 cli_runner.go:164] Run: docker container inspect -f "'{{(index (index .NetworkSettings.Ports "22/tcp") 0).HostPort}}'" minikube
+I1117 13:23:36.547343  179365 main.go:144] libmachine: Using SSH client type: native
+I1117 13:23:36.547574  179365 main.go:144] libmachine: &{{{<nil> 0 [] [] []} docker [0x923d20] 0x926ac0 <nil>  [] 0s <nil>} 127.0.0.1 32768 <nil> <nil>}
+I1117 13:23:36.547580  179365 main.go:144] libmachine: About to run SSH command:
+sudo hostname minikube && echo "minikube" | sudo tee /etc/hostname
+I1117 13:23:36.803148  179365 main.go:144] libmachine: SSH cmd err, output: <nil>: minikube
+
+I1117 13:23:36.803585  179365 cli_runner.go:164] Run: docker container inspect -f "'{{(index (index .NetworkSettings.Ports "22/tcp") 0).HostPort}}'" minikube
+I1117 13:23:36.819434  179365 main.go:144] libmachine: Using SSH client type: native
+I1117 13:23:36.819662  179365 main.go:144] libmachine: &{{{<nil> 0 [] [] []} docker [0x923d20] 0x926ac0 <nil>  [] 0s <nil>} 127.0.0.1 32768 <nil> <nil>}
+I1117 13:23:36.819671  179365 main.go:144] libmachine: About to run SSH command:
+
+		if ! grep -xq '.*\sminikube' /etc/hosts; then
+			if grep -xq '127.0.1.1\s.*' /etc/hosts; then
+				sudo sed -i 's/^127.0.1.1\s.*/127.0.1.1 minikube/g' /etc/hosts;
+			else 
+				echo '127.0.1.1 minikube' | sudo tee -a /etc/hosts; 
+			fi
+		fi
+I1117 13:23:36.943066  179365 main.go:144] libmachine: SSH cmd err, output: <nil>: 
+I1117 13:23:36.943078  179365 ubuntu.go:188] set auth options {CertDir:/home/storyteller/.minikube CaCertPath:/home/storyteller/.minikube/certs/ca.pem CaPrivateKeyPath:/home/storyteller/.minikube/certs/ca-key.pem CaCertRemotePath:/etc/docker/ca.pem ServerCertPath:/home/storyteller/.minikube/machines/server.pem ServerKeyPath:/home/storyteller/.minikube/machines/server-key.pem ClientKeyPath:/home/storyteller/.minikube/certs/key.pem ServerCertRemotePath:/etc/docker/server.pem ServerKeyRemotePath:/etc/docker/server-key.pem ClientCertPath:/home/storyteller/.minikube/certs/cert.pem ServerCertSANs:[] StorePath:/home/storyteller/.minikube}
+I1117 13:23:36.943099  179365 ubuntu.go:190] setting up certificates
+I1117 13:23:36.943104  179365 provision.go:83] configureAuth start
+I1117 13:23:36.943160  179365 cli_runner.go:164] Run: docker container inspect -f "{{range .NetworkSettings.Networks}}{{.IPAddress}},{{.GlobalIPv6Address}}{{end}}" minikube
+I1117 13:23:36.958367  179365 provision.go:142] copyHostCerts
+I1117 13:23:37.150290  179365 exec_runner.go:140] found /home/storyteller/.minikube/cert.pem, removing ...
+I1117 13:23:37.150300  179365 exec_runner.go:199] rm: /home/storyteller/.minikube/cert.pem
+I1117 13:23:37.151063  179365 exec_runner.go:147] cp: /home/storyteller/.minikube/certs/cert.pem --> /home/storyteller/.minikube/cert.pem (1135 bytes)
+I1117 13:23:37.151390  179365 exec_runner.go:140] found /home/storyteller/.minikube/key.pem, removing ...
+I1117 13:23:37.151394  179365 exec_runner.go:199] rm: /home/storyteller/.minikube/key.pem
+I1117 13:23:37.151416  179365 exec_runner.go:147] cp: /home/storyteller/.minikube/certs/key.pem --> /home/storyteller/.minikube/key.pem (1675 bytes)
+I1117 13:23:37.151769  179365 exec_runner.go:140] found /home/storyteller/.minikube/ca.pem, removing ...
+I1117 13:23:37.151773  179365 exec_runner.go:199] rm: /home/storyteller/.minikube/ca.pem
+I1117 13:23:37.151794  179365 exec_runner.go:147] cp: /home/storyteller/.minikube/certs/ca.pem --> /home/storyteller/.minikube/ca.pem (1090 bytes)
+I1117 13:23:37.152004  179365 provision.go:116] generating server cert: /home/storyteller/.minikube/machines/server.pem ca-key=/home/storyteller/.minikube/certs/ca.pem private-key=/home/storyteller/.minikube/certs/ca-key.pem org=storyteller.minikube san=[127.0.0.1 192.168.49.2 localhost minikube]
+I1117 13:23:37.275216  179365 provision.go:176] copyRemoteCerts
+I1117 13:23:37.275312  179365 ssh_runner.go:191] Run: sudo mkdir -p /etc/docker /etc/docker /etc/docker
+I1117 13:23:37.275355  179365 cli_runner.go:164] Run: docker container inspect -f "'{{(index (index .NetworkSettings.Ports "22/tcp") 0).HostPort}}'" minikube
+I1117 13:23:37.291095  179365 sshutil.go:53] new ssh client: &{IP:127.0.0.1 Port:32768 SSHKeyPath:/home/storyteller/.minikube/machines/minikube/id_rsa Username:docker}
+I1117 13:23:37.381136  179365 ssh_runner.go:352] scp /home/storyteller/.minikube/certs/ca.pem --> /etc/docker/ca.pem (1090 bytes)
+I1117 13:23:37.410730  179365 ssh_runner.go:352] scp /home/storyteller/.minikube/machines/server.pem --> /etc/docker/server.pem (1192 bytes)
+I1117 13:23:37.425418  179365 ssh_runner.go:352] scp /home/storyteller/.minikube/machines/server-key.pem --> /etc/docker/server-key.pem (1675 bytes)
+I1117 13:23:37.440024  179365 provision.go:86] duration metric: took 496.912122ms to configureAuth
+I1117 13:23:37.440034  179365 ubuntu.go:206] setting minikube options for container-runtime
+I1117 13:23:37.440144  179365 config.go:187] Loaded profile config "minikube": Driver=docker, ContainerRuntime=containerd, KubernetesVersion=v1.36.2
+I1117 13:23:37.440148  179365 machine.go:99] duration metric: took 4.060712032s to provisionDockerMachine
+I1117 13:23:37.440153  179365 start.go:292] postStartSetup for "minikube" (driver="docker")
+I1117 13:23:37.440159  179365 start.go:321] creating required directories: [/etc/kubernetes/addons /etc/kubernetes/manifests /var/tmp/minikube /var/lib/minikube /var/lib/minikube/certs /var/lib/minikube/images /var/lib/minikube/binaries /tmp/gvisor /usr/share/ca-certificates /etc/ssl/certs]
+I1117 13:23:37.440211  179365 ssh_runner.go:191] Run: sudo mkdir -p /etc/kubernetes/addons /etc/kubernetes/manifests /var/tmp/minikube /var/lib/minikube /var/lib/minikube/certs /var/lib/minikube/images /var/lib/minikube/binaries /tmp/gvisor /usr/share/ca-certificates /etc/ssl/certs
+I1117 13:23:37.440245  179365 cli_runner.go:164] Run: docker container inspect -f "'{{(index (index .NetworkSettings.Ports "22/tcp") 0).HostPort}}'" minikube
+I1117 13:23:37.458133  179365 sshutil.go:53] new ssh client: &{IP:127.0.0.1 Port:32768 SSHKeyPath:/home/storyteller/.minikube/machines/minikube/id_rsa Username:docker}
+I1117 13:23:37.549562  179365 ssh_runner.go:191] Run: cat /etc/os-release
+I1117 13:23:37.552208  179365 main.go:144] libmachine: Couldn't set key VERSION_CODENAME, no corresponding struct field found
+I1117 13:23:37.552218  179365 info.go:137] Remote host: Debian GNU/Linux 12 (bookworm)
+I1117 13:23:37.552381  179365 filesync.go:125] Scanning /home/storyteller/.minikube/addons for local assets ...
+I1117 13:23:37.552616  179365 filesync.go:125] Scanning /home/storyteller/.minikube/files for local assets ...
+I1117 13:23:37.552834  179365 start.go:295] duration metric: took 112.675973ms for postStartSetup
+I1117 13:23:37.552909  179365 ssh_runner.go:191] Run: sh -c "df -h /var | awk 'NR==2{print $5}'"
+I1117 13:23:37.552949  179365 cli_runner.go:164] Run: docker container inspect -f "'{{(index (index .NetworkSettings.Ports "22/tcp") 0).HostPort}}'" minikube
+I1117 13:23:37.570783  179365 sshutil.go:53] new ssh client: &{IP:127.0.0.1 Port:32768 SSHKeyPath:/home/storyteller/.minikube/machines/minikube/id_rsa Username:docker}
+I1117 13:23:37.744567  179365 ssh_runner.go:191] Run: sh -c "df -BG /var | awk 'NR==2{print $4}'"
+I1117 13:23:37.748489  179365 fix.go:55] duration metric: took 4.667519718s for fixHost
+I1117 13:23:37.748502  179365 start.go:82] releasing machines lock for "minikube", held for 4.667801492s
+I1117 13:23:37.748576  179365 cli_runner.go:164] Run: docker container inspect -f "{{range .NetworkSettings.Networks}}{{.IPAddress}},{{.GlobalIPv6Address}}{{end}}" minikube
+I1117 13:23:37.765354  179365 ssh_runner.go:191] Run: cat /version.json
+I1117 13:23:37.765402  179365 cli_runner.go:164] Run: docker container inspect -f "'{{(index (index .NetworkSettings.Ports "22/tcp") 0).HostPort}}'" minikube
+I1117 13:23:37.765469  179365 ssh_runner.go:191] Run: curl -sS -m 2 https://registry.k8s.io/
+I1117 13:23:37.765528  179365 cli_runner.go:164] Run: docker container inspect -f "'{{(index (index .NetworkSettings.Ports "22/tcp") 0).HostPort}}'" minikube
+I1117 13:23:37.785536  179365 sshutil.go:53] new ssh client: &{IP:127.0.0.1 Port:32768 SSHKeyPath:/home/storyteller/.minikube/machines/minikube/id_rsa Username:docker}
+I1117 13:23:37.785871  179365 sshutil.go:53] new ssh client: &{IP:127.0.0.1 Port:32768 SSHKeyPath:/home/storyteller/.minikube/machines/minikube/id_rsa Username:docker}
+I1117 13:23:37.994249  179365 ssh_runner.go:191] Run: systemctl --version
+I1117 13:23:38.513614  179365 ssh_runner.go:191] Run: sh -c "stat /etc/cni/net.d/*loopback.conf*"
+W1117 13:23:38.517446  179365 cni.go:208] loopback cni configuration skipped: "/etc/cni/net.d/*loopback.conf*" not found
+I1117 13:23:38.517504  179365 ssh_runner.go:191] Run: sudo find /etc/cni/net.d -maxdepth 1 -type f ( ( -name *bridge* -or -name *podman* ) -and -not -name *.mk_disabled ) -printf "%p, " -exec sh -c "sudo mv {} {}.mk_disabled" ;
+I1117 13:23:38.525210  179365 cni.go:258] no active bridge cni configs found in "/etc/cni/net.d" - nothing to disable
+I1117 13:23:38.525218  179365 start.go:461] detecting cgroup driver to use...
+I1117 13:23:38.525237  179365 detect.go:178] detected "systemd" cgroup driver on host os
+I1117 13:23:38.525289  179365 ssh_runner.go:191] Run: sudo systemctl stop -f crio
+I1117 13:23:38.541826  179365 ssh_runner.go:191] Run: sudo systemctl is-active --quiet service crio
+I1117 13:23:38.553141  179365 docker.go:218] disabling cri-docker service (if available) ...
+I1117 13:23:38.553197  179365 ssh_runner.go:191] Run: sudo systemctl stop -f cri-docker.socket
+I1117 13:23:38.564903  179365 ssh_runner.go:191] Run: sudo systemctl stop -f cri-docker.service
+I1117 13:23:38.574840  179365 ssh_runner.go:191] Run: sudo systemctl disable cri-docker.socket
+I1117 13:23:38.765841  179365 ssh_runner.go:191] Run: sudo systemctl mask cri-docker.service
+I1117 13:23:38.848686  179365 docker.go:234] disabling docker service ...
+I1117 13:23:38.848742  179365 ssh_runner.go:191] Run: sudo systemctl stop -f docker.socket
+I1117 13:23:38.976436  179365 ssh_runner.go:191] Run: sudo systemctl stop -f docker.service
+I1117 13:23:38.987190  179365 ssh_runner.go:191] Run: sudo systemctl disable docker.socket
+I1117 13:23:39.074549  179365 ssh_runner.go:191] Run: sudo systemctl mask docker.service
+I1117 13:23:39.157982  179365 ssh_runner.go:191] Run: sudo systemctl is-active --quiet service docker
+I1117 13:23:39.167708  179365 ssh_runner.go:191] Run: /bin/bash -c "sudo mkdir -p /etc && printf %s "runtime-endpoint: unix:///run/containerd/containerd.sock
+" | sudo tee /etc/crictl.yaml"
+I1117 13:23:39.178894  179365 ssh_runner.go:191] Run: sh -c "sudo sed -i -r 's|^( *)sandbox_image = .*$|\1sandbox_image = "registry.k8s.io/pause:3.10.2"|' /etc/containerd/config.toml"
+I1117 13:23:39.235988  179365 ssh_runner.go:191] Run: sh -c "sudo sed -i -r 's|^( *)restrict_oom_score_adj = .*$|\1restrict_oom_score_adj = false|' /etc/containerd/config.toml"
+I1117 13:23:39.244044  179365 containerd.go:146] configuring containerd to use "systemd" as cgroup driver...
+I1117 13:23:39.244113  179365 ssh_runner.go:191] Run: sh -c "sudo sed -i -r 's|^( *)SystemdCgroup = .*$|\1SystemdCgroup = true|g' /etc/containerd/config.toml"
+I1117 13:23:39.251670  179365 ssh_runner.go:191] Run: sh -c "sudo sed -i 's|"io.containerd.runtime.v1.linux"|"io.containerd.runc.v2"|g' /etc/containerd/config.toml"
+I1117 13:23:39.259175  179365 ssh_runner.go:191] Run: sh -c "sudo sed -i '/systemd_cgroup/d' /etc/containerd/config.toml"
+I1117 13:23:39.266270  179365 ssh_runner.go:191] Run: sh -c "sudo sed -i 's|"io.containerd.runc.v1"|"io.containerd.runc.v2"|g' /etc/containerd/config.toml"
+I1117 13:23:39.273206  179365 ssh_runner.go:191] Run: sh -c "sudo rm -rf /etc/cni/net.mk"
+I1117 13:23:39.279669  179365 ssh_runner.go:191] Run: sh -c "sudo sed -i -r 's|^( *)conf_dir = .*$|\1conf_dir = "/etc/cni/net.d"|g' /etc/containerd/config.toml"
+I1117 13:23:39.286968  179365 ssh_runner.go:191] Run: sh -c "sudo sed -i '/^ *enable_unprivileged_ports = .*/d' /etc/containerd/config.toml"
+I1117 13:23:39.294102  179365 ssh_runner.go:191] Run: sh -c "sudo sed -i -r 's|^( *)\[plugins."io.containerd.grpc.v1.cri"\]|&\n\1  enable_unprivileged_ports = true|' /etc/containerd/config.toml"
+I1117 13:23:39.301720  179365 ssh_runner.go:191] Run: sudo sysctl net.bridge.bridge-nf-call-iptables
+I1117 13:23:39.308362  179365 crio.go:165] couldn't verify netfilter by "sudo sysctl net.bridge.bridge-nf-call-iptables" which might be okay. error: sudo sysctl net.bridge.bridge-nf-call-iptables: Process exited with status 1
+stdout:
+
+stderr:
+sysctl: cannot stat /proc/sys/net/bridge/bridge-nf-call-iptables: No such file or directory
+I1117 13:23:39.308405  179365 ssh_runner.go:191] Run: sudo modprobe br_netfilter
+I1117 13:23:39.323127  179365 ssh_runner.go:191] Run: sudo sh -c "echo 1 > /proc/sys/net/ipv4/ip_forward"
+I1117 13:23:39.329381  179365 ssh_runner.go:191] Run: sudo systemctl daemon-reload
+I1117 13:23:39.405671  179365 ssh_runner.go:191] Run: sudo systemctl restart containerd
+I1117 13:23:39.929141  179365 start.go:518] Will wait 60s for socket path /run/containerd/containerd.sock
+I1117 13:23:39.929223  179365 ssh_runner.go:191] Run: stat /run/containerd/containerd.sock
+I1117 13:23:39.932142  179365 start.go:539] Will wait 60s for crictl version
+I1117 13:23:39.932214  179365 ssh_runner.go:191] Run: which crictl
+I1117 13:23:39.934867  179365 ssh_runner.go:191] Run: sudo /usr/local/bin/crictl version
+I1117 13:23:40.081539  179365 start.go:555] Version:  0.1.0
+RuntimeName:  containerd
+RuntimeVersion:  v2.3.4
+RuntimeApiVersion:  v1
+I1117 13:23:40.081640  179365 ssh_runner.go:191] Run: containerd --version
+I1117 13:23:40.095577  179365 ssh_runner.go:191] Run: containerd --version
+I1117 13:23:40.112417  179365 out.go:180] 📦  Preparing Kubernetes v1.36.2 on containerd 2.3.4 ...
+I1117 13:23:40.115417  179365 cli_runner.go:164] Run: docker network inspect minikube --format "{"Name": "{{.Name}}","Driver": "{{.Driver}}","Subnet": "{{range .IPAM.Config}}{{.Subnet}}{{end}}","Gateway": "{{range .IPAM.Config}}{{.Gateway}}{{end}}","MTU": {{if (index .Options "com.docker.network.driver.mtu")}}{{(index .Options "com.docker.network.driver.mtu")}}{{else}}0{{end}}, "ContainerIPs": [{{range $k,$v := .Containers }}"{{$v.IPv4Address}}",{{end}}]}"
+I1117 13:23:40.142379  179365 ssh_runner.go:191] Run: grep 192.168.49.1	host.minikube.internal$ /etc/hosts
+I1117 13:23:40.145532  179365 ssh_runner.go:191] Run: /bin/bash -c "{ grep -v $'\thost.minikube.internal$' "/etc/hosts"; echo "192.168.49.1	host.minikube.internal"; } > /tmp/h.$$; sudo cp /tmp/h.$$ "/etc/hosts""
+I1117 13:23:40.154407  179365 kubeadm.go:879] updating cluster {Name:minikube KeepContext:false EmbedCerts:false MinikubeISO: KicBaseImage:gcr.io/k8s-minikube/kicbase:v0.0.51@sha256:4a1c825b61479e6c898851ea66f13c620aaeab6002746e95067fc2c4b38a0b24 Memory:5900 CPUs:2 DiskSize:20000 Driver:docker HyperkitVpnKitSock: HyperkitVSockPorts:[] DockerEnv:[] ContainerVolumeMounts:[] InsecureRegistry:[] RegistryMirror:[] HostOnlyCIDR:192.168.59.1/24 HypervVirtualSwitch: HypervUseExternalSwitch:false HypervExternalAdapter: KVMNetwork:default KVMQemuURI:qemu:///system KVMGPU:false KVMHidden:false KVMNUMACount:1 APIServerPort:8443 DockerOpt:[] DisableDriverMounts:false NFSShare:[] NFSSharesRoot:/nfsshares UUID: NoVTXCheck:false DNSProxy:false HostDNSResolver:true HostOnlyNicType:virtio NatNicType:virtio SSHIPAddress: SSHUser:root SSHKey: SSHPort:22 KubernetesConfig:{KubernetesVersion:v1.36.2 ClusterName:minikube Namespace:default APIServerHAVIP: APIServerName:minikubeCA APIServerNames:[] APIServerIPs:[] DNSDomain:cluster.local ContainerRuntime:containerd CRISocket: NetworkPlugin:cni FeatureGates: ServiceCIDR:10.96.0.0/12 ImageRepository: LoadBalancerStartIP: LoadBalancerEndIP: CustomIngressCert: RegistryAliases: ExtraOptions:[] ShouldLoadCachedImages:true EnableDefaultCNI:false CNI:} Nodes:[{Name: IP:192.168.49.2 Port:8443 KubernetesVersion:v1.36.2 ContainerRuntime:containerd ControlPlane:true Worker:true}] Addons:map[default-storageclass:true storage-provisioner:true] CustomAddonImages:map[] CustomAddonRegistries:map[] VerifyComponents:map[apiserver:true system_pods:true] StartHostTimeout:6m0s ScheduledStop:<nil> ExposedPorts:[] ListenAddress: Network: Subnet: MultiNodeRequested:false ExtraDisks:0 CertExpiration:26280h0m0s MountString: Mount9PVersion:9p2000.L MountGID:docker MountIP: MountMSize:262144 MountOptions:[] MountPort:0 MountType:9p MountUID:docker BinaryMirror: DisableOptimizations:false DisableMetrics:false DisableCoreDNSLog:false CustomQemuFirmwarePath: SocketVMnetClientPath: SocketVMnetPath: StaticIP: SSHAuthSock: SSHAgentPID:0 GPUs: AutoPauseInterval:1m0s Rosetta:false VmnetOffloading:false DNSServers:[] MDNS:false} ...
+I1117 13:23:40.154490  179365 preload.go:187] Checking if preload exists for k8s version v1.36.2 and runtime containerd
+I1117 13:23:40.154540  179365 ssh_runner.go:191] Run: sudo crictl images --output json
+I1117 13:23:40.177529  179365 containerd.go:634] all images are preloaded for containerd runtime.
+I1117 13:23:40.177536  179365 containerd.go:541] Images already preloaded, skipping extraction
+I1117 13:23:40.177603  179365 ssh_runner.go:191] Run: sudo crictl images --output json
+I1117 13:23:40.195721  179365 containerd.go:634] all images are preloaded for containerd runtime.
+I1117 13:23:40.195729  179365 cache_images.go:86] Images are preloaded, skipping loading
+I1117 13:23:40.195733  179365 kubeadm.go:930] updating node { 192.168.49.2 8443 v1.36.2 containerd true true} ...
+I1117 13:23:40.195788  179365 kubeadm.go:942] kubelet [Unit]
+Wants=containerd.service
+
+[Service]
+ExecStart=
+ExecStart=/var/lib/minikube/binaries/v1.36.2/kubelet --bootstrap-kubeconfig=/etc/kubernetes/bootstrap-kubelet.conf --config=/var/lib/kubelet/config.yaml --hostname-override=minikube --kubeconfig=/etc/kubernetes/kubelet.conf --node-ip=192.168.49.2
+
+[Install]
+ config:
+{KubernetesVersion:v1.36.2 ClusterName:minikube Namespace:default APIServerHAVIP: APIServerName:minikubeCA APIServerNames:[] APIServerIPs:[] DNSDomain:cluster.local ContainerRuntime:containerd CRISocket: NetworkPlugin:cni FeatureGates: ServiceCIDR:10.96.0.0/12 ImageRepository: LoadBalancerStartIP: LoadBalancerEndIP: CustomIngressCert: RegistryAliases: ExtraOptions:[] ShouldLoadCachedImages:true EnableDefaultCNI:false CNI:}
+I1117 13:23:40.195837  179365 ssh_runner.go:191] Run: sudo crictl --timeout=10s info
+I1117 13:23:40.217437  179365 cni.go:83] Creating CNI manager for ""
+I1117 13:23:40.217445  179365 cni.go:142] "docker" driver + "containerd" runtime found, recommending kindnet
+I1117 13:23:40.218057  179365 kubeadm.go:94] Using pod CIDR: 10.244.0.0/16
+I1117 13:23:40.218079  179365 kubeadm.go:206] kubeadm options: {CertDir:/var/lib/minikube/certs ServiceCIDR:10.96.0.0/12 PodSubnet:10.244.0.0/16 AdvertiseAddress:192.168.49.2 APIServerPort:8443 KubernetesVersion:v1.36.2 EtcdDataDir:/var/lib/minikube/etcd EtcdExtraArgs:map[] ClusterName:minikube NodeName:minikube DNSDomain:cluster.local CRISocket:/run/containerd/containerd.sock ImageRepository: ComponentOptions:[{Component:apiServer ExtraArgs:map[enable-admission-plugins:NamespaceLifecycle,LimitRanger,ServiceAccount,DefaultStorageClass,DefaultTolerationSeconds,NodeRestriction,MutatingAdmissionWebhook,ValidatingAdmissionWebhook,ResourceQuota] Pairs:map[certSANs:["127.0.0.1", "localhost", "192.168.49.2"]]} {Component:controllerManager ExtraArgs:map[allocate-node-cidrs:true leader-elect:false] Pairs:map[]} {Component:scheduler ExtraArgs:map[leader-elect:false] Pairs:map[]}] FeatureArgs:map[] NodeIP:192.168.49.2 CgroupDriver:systemd ClientCAFile:/var/lib/minikube/certs/ca.crt StaticPodPath:/etc/kubernetes/manifests ControlPlaneAddress:control-plane.minikube.internal KubeProxyOptions:map[] ResolvConfSearchRegression:false KubeletConfigOpts:map[containerRuntimeEndpoint:unix:///run/containerd/containerd.sock hairpinMode:hairpin-veth runtimeRequestTimeout:15m] PrependCriSocketUnix:true}
+I1117 13:23:40.218153  179365 kubeadm.go:212] kubeadm config:
+apiVersion: kubeadm.k8s.io/v1beta4
+kind: InitConfiguration
+localAPIEndpoint:
+  advertiseAddress: 192.168.49.2
+  bindPort: 8443
+bootstrapTokens:
+  - groups:
+      - system:bootstrappers:kubeadm:default-node-token
+    ttl: 24h0m0s
+    usages:
+      - signing
+      - authentication
+nodeRegistration:
+  criSocket: unix:///run/containerd/containerd.sock
+  name: "minikube"
+  kubeletExtraArgs:
+    - name: "node-ip"
+      value: "192.168.49.2"
+  taints: []
+---
+apiVersion: kubeadm.k8s.io/v1beta4
+kind: ClusterConfiguration
+apiServer:
+  certSANs: ["127.0.0.1", "localhost", "192.168.49.2"]
+  extraArgs:
+    - name: "enable-admission-plugins"
+      value: "NamespaceLifecycle,LimitRanger,ServiceAccount,DefaultStorageClass,DefaultTolerationSeconds,NodeRestriction,MutatingAdmissionWebhook,ValidatingAdmissionWebhook,ResourceQuota"
+controllerManager:
+  extraArgs:
+    - name: "allocate-node-cidrs"
+      value: "true"
+    - name: "leader-elect"
+      value: "false"
+scheduler:
+  extraArgs:
+    - name: "leader-elect"
+      value: "false"
+certificatesDir: /var/lib/minikube/certs
+clusterName: mk
+controlPlaneEndpoint: control-plane.minikube.internal:8443
+etcd:
+  local:
+    dataDir: /var/lib/minikube/etcd
+kubernetesVersion: v1.36.2
+networking:
+  dnsDomain: cluster.local
+  podSubnet: "10.244.0.0/16"
+  serviceSubnet: 10.96.0.0/12
+---
+apiVersion: kubelet.config.k8s.io/v1beta1
+kind: KubeletConfiguration
+authentication:
+  x509:
+    clientCAFile: /var/lib/minikube/certs/ca.crt
+cgroupDriver: systemd
+containerRuntimeEndpoint: unix:///run/containerd/containerd.sock
+hairpinMode: hairpin-veth
+runtimeRequestTimeout: 15m
+clusterDomain: "cluster.local"
+# disable disk resource management by default
+imageGCHighThresholdPercent: 100
+evictionHard:
+  nodefs.available: "0%"
+  nodefs.inodesFree: "0%"
+  imagefs.available: "0%"
+failSwapOn: false
+staticPodPath: /etc/kubernetes/manifests
+---
+apiVersion: kubeproxy.config.k8s.io/v1alpha1
+kind: KubeProxyConfiguration
+clusterCIDR: "10.244.0.0/16"
+metricsBindAddress: 0.0.0.0:10249
+conntrack:
+  maxPerCore: 0
+# Skip setting "net.netfilter.nf_conntrack_tcp_timeout_established"
+  tcpEstablishedTimeout: 0s
+# Skip setting "net.netfilter.nf_conntrack_tcp_timeout_close"
+  tcpCloseWaitTimeout: 0s
+
+I1117 13:23:40.218215  179365 ssh_runner.go:191] Run: sudo ls /var/lib/minikube/binaries/v1.36.2
+I1117 13:23:40.226712  179365 binaries.go:50] Found k8s binaries, skipping transfer
+I1117 13:23:40.226788  179365 ssh_runner.go:191] Run: sudo mkdir -p /etc/systemd/system/kubelet.service.d /lib/systemd/system /var/tmp/minikube
+I1117 13:23:40.233557  179365 ssh_runner.go:352] scp memory --> /etc/systemd/system/kubelet.service.d/10-kubeadm.conf (312 bytes)
+I1117 13:23:40.244572  179365 ssh_runner.go:352] scp memory --> /lib/systemd/system/kubelet.service (352 bytes)
+I1117 13:23:40.255256  179365 ssh_runner.go:352] scp memory --> /var/tmp/minikube/kubeadm.yaml.new (2220 bytes)
+I1117 13:23:40.266557  179365 ssh_runner.go:191] Run: grep 192.168.49.2	control-plane.minikube.internal$ /etc/hosts
+I1117 13:23:40.269430  179365 ssh_runner.go:191] Run: /bin/bash -c "{ grep -v $'\tcontrol-plane.minikube.internal$' "/etc/hosts"; echo "192.168.49.2	control-plane.minikube.internal"; } > /tmp/h.$$; sudo cp /tmp/h.$$ "/etc/hosts""
+I1117 13:23:40.277608  179365 ssh_runner.go:191] Run: sudo systemctl daemon-reload
+I1117 13:23:40.355584  179365 ssh_runner.go:191] Run: sudo systemctl start kubelet
+I1117 13:23:40.373346  179365 certs.go:67] Setting up /home/storyteller/.minikube/profiles/minikube for IP: 192.168.49.2
+I1117 13:23:40.373354  179365 certs.go:193] generating shared ca certs ...
+I1117 13:23:40.373362  179365 certs.go:225] acquiring lock for ca certs: {Name:mk8817b123f237d3ee6ca6a7466b6927a6c51531 Timeout:1m0s Delay:500ms}
+I1117 13:23:40.373481  179365 certs.go:234] skipping valid "minikubeCA" ca cert: /home/storyteller/.minikube/ca.key
+I1117 13:23:40.487703  179365 certs.go:234] skipping valid "proxyClientCA" ca cert: /home/storyteller/.minikube/proxy-client-ca.key
+I1117 13:23:40.487717  179365 certs.go:255] generating profile certs ...
+I1117 13:23:40.487810  179365 certs.go:358] skipping valid signed profile cert regeneration for "minikube-user": /home/storyteller/.minikube/profiles/minikube/client.key
+I1117 13:23:40.488842  179365 certs.go:358] skipping valid signed profile cert regeneration for "minikube": /home/storyteller/.minikube/profiles/minikube/apiserver.key.7fb57e3c
+I1117 13:23:40.489444  179365 certs.go:358] skipping valid signed profile cert regeneration for "aggregator": /home/storyteller/.minikube/profiles/minikube/proxy-client.key
+I1117 13:23:40.489558  179365 certs.go:482] found cert: /home/storyteller/.minikube/certs/ca-key.pem (1675 bytes)
+I1117 13:23:40.489589  179365 certs.go:482] found cert: /home/storyteller/.minikube/certs/ca.pem (1090 bytes)
+I1117 13:23:40.489612  179365 certs.go:482] found cert: /home/storyteller/.minikube/certs/cert.pem (1135 bytes)
+I1117 13:23:40.489630  179365 certs.go:482] found cert: /home/storyteller/.minikube/certs/key.pem (1675 bytes)
+I1117 13:23:40.490062  179365 ssh_runner.go:352] scp /home/storyteller/.minikube/ca.crt --> /var/lib/minikube/certs/ca.crt (1111 bytes)
+I1117 13:23:40.505941  179365 ssh_runner.go:352] scp /home/storyteller/.minikube/ca.key --> /var/lib/minikube/certs/ca.key (1679 bytes)
+I1117 13:23:40.520391  179365 ssh_runner.go:352] scp /home/storyteller/.minikube/proxy-client-ca.crt --> /var/lib/minikube/certs/proxy-client-ca.crt (1119 bytes)
+I1117 13:23:40.535376  179365 ssh_runner.go:352] scp /home/storyteller/.minikube/proxy-client-ca.key --> /var/lib/minikube/certs/proxy-client-ca.key (1675 bytes)
+I1117 13:23:40.549771  179365 ssh_runner.go:352] scp /home/storyteller/.minikube/profiles/minikube/apiserver.crt --> /var/lib/minikube/certs/apiserver.crt (1411 bytes)
+I1117 13:23:40.564580  179365 ssh_runner.go:352] scp /home/storyteller/.minikube/profiles/minikube/apiserver.key --> /var/lib/minikube/certs/apiserver.key (1675 bytes)
+I1117 13:23:40.579003  179365 ssh_runner.go:352] scp /home/storyteller/.minikube/profiles/minikube/proxy-client.crt --> /var/lib/minikube/certs/proxy-client.crt (1147 bytes)
+I1117 13:23:40.593827  179365 ssh_runner.go:352] scp /home/storyteller/.minikube/profiles/minikube/proxy-client.key --> /var/lib/minikube/certs/proxy-client.key (1675 bytes)
+I1117 13:23:40.608703  179365 ssh_runner.go:352] scp /home/storyteller/.minikube/ca.crt --> /usr/share/ca-certificates/minikubeCA.pem (1111 bytes)
+I1117 13:23:40.623622  179365 ssh_runner.go:352] scp memory --> /var/lib/minikube/kubeconfig (722 bytes)
+I1117 13:23:40.635984  179365 ssh_runner.go:191] Run: openssl version
+I1117 13:23:40.646341  179365 ssh_runner.go:191] Run: sudo test -s /usr/share/ca-certificates/minikubeCA.pem
+I1117 13:23:40.653808  179365 ssh_runner.go:191] Run: sudo ln -fs /usr/share/ca-certificates/minikubeCA.pem /etc/ssl/certs/minikubeCA.pem
+I1117 13:23:40.661551  179365 ssh_runner.go:191] Run: ls -la /usr/share/ca-certificates/minikubeCA.pem
+I1117 13:23:40.664666  179365 certs.go:526] hashing: -rw-r--r-- 1 root root 1111 Sep 27 06:40 /usr/share/ca-certificates/minikubeCA.pem
+I1117 13:23:40.664716  179365 ssh_runner.go:191] Run: openssl x509 -hash -noout -in /usr/share/ca-certificates/minikubeCA.pem
+I1117 13:23:40.697711  179365 ssh_runner.go:191] Run: sudo test -L /etc/ssl/certs/b5213941.0
+I1117 13:23:40.703819  179365 ssh_runner.go:191] Run: stat /var/lib/minikube/certs/apiserver-kubelet-client.crt
+I1117 13:23:40.706974  179365 ssh_runner.go:191] Run: openssl x509 -noout -in /var/lib/minikube/certs/apiserver-etcd-client.crt -checkend 86400
+I1117 13:23:40.738657  179365 ssh_runner.go:191] Run: openssl x509 -noout -in /var/lib/minikube/certs/apiserver-kubelet-client.crt -checkend 86400
+I1117 13:23:40.770582  179365 ssh_runner.go:191] Run: openssl x509 -noout -in /var/lib/minikube/certs/etcd/server.crt -checkend 86400
+I1117 13:23:40.802798  179365 ssh_runner.go:191] Run: openssl x509 -noout -in /var/lib/minikube/certs/etcd/healthcheck-client.crt -checkend 86400
+I1117 13:23:40.835717  179365 ssh_runner.go:191] Run: openssl x509 -noout -in /var/lib/minikube/certs/etcd/peer.crt -checkend 86400
+I1117 13:23:40.867859  179365 ssh_runner.go:191] Run: openssl x509 -noout -in /var/lib/minikube/certs/front-proxy-client.crt -checkend 86400
+I1117 13:23:40.899525  179365 kubeadm.go:396] StartCluster: {Name:minikube KeepContext:false EmbedCerts:false MinikubeISO: KicBaseImage:gcr.io/k8s-minikube/kicbase:v0.0.51@sha256:4a1c825b61479e6c898851ea66f13c620aaeab6002746e95067fc2c4b38a0b24 Memory:5900 CPUs:2 DiskSize:20000 Driver:docker HyperkitVpnKitSock: HyperkitVSockPorts:[] DockerEnv:[] ContainerVolumeMounts:[] InsecureRegistry:[] RegistryMirror:[] HostOnlyCIDR:192.168.59.1/24 HypervVirtualSwitch: HypervUseExternalSwitch:false HypervExternalAdapter: KVMNetwork:default KVMQemuURI:qemu:///system KVMGPU:false KVMHidden:false KVMNUMACount:1 APIServerPort:8443 DockerOpt:[] DisableDriverMounts:false NFSShare:[] NFSSharesRoot:/nfsshares UUID: NoVTXCheck:false DNSProxy:false HostDNSResolver:true HostOnlyNicType:virtio NatNicType:virtio SSHIPAddress: SSHUser:root SSHKey: SSHPort:22 KubernetesConfig:{KubernetesVersion:v1.36.2 ClusterName:minikube Namespace:default APIServerHAVIP: APIServerName:minikubeCA APIServerNames:[] APIServerIPs:[] DNSDomain:cluster.local ContainerRuntime:containerd CRISocket: NetworkPlugin:cni FeatureGates: ServiceCIDR:10.96.0.0/12 ImageRepository: LoadBalancerStartIP: LoadBalancerEndIP: CustomIngressCert: RegistryAliases: ExtraOptions:[] ShouldLoadCachedImages:true EnableDefaultCNI:false CNI:} Nodes:[{Name: IP:192.168.49.2 Port:8443 KubernetesVersion:v1.36.2 ContainerRuntime:containerd ControlPlane:true Worker:true}] Addons:map[default-storageclass:true storage-provisioner:true] CustomAddonImages:map[] CustomAddonRegistries:map[] VerifyComponents:map[apiserver:true system_pods:true] StartHostTimeout:6m0s ScheduledStop:<nil> ExposedPorts:[] ListenAddress: Network: Subnet: MultiNodeRequested:false ExtraDisks:0 CertExpiration:26280h0m0s MountString: Mount9PVersion:9p2000.L MountGID:docker MountIP: MountMSize:262144 MountOptions:[] MountPort:0 MountType:9p MountUID:docker BinaryMirror: DisableOptimizations:false DisableMetrics:false DisableCoreDNSLog:false CustomQemuFirmwarePath: SocketVMnetClientPath: SocketVMnetPath: StaticIP: SSHAuthSock: SSHAgentPID:0 GPUs: AutoPauseInterval:1m0s Rosetta:false VmnetOffloading:false DNSServers:[] MDNS:false}
+I1117 13:23:40.899579  179365 cri.go:59] listing CRI containers in root /run/containerd/runc/k8s.io: {State:paused Name: Namespaces:[kube-system]}
+I1117 13:23:40.899635  179365 ssh_runner.go:191] Run: sudo -s eval "crictl --timeout=10s ps -a --quiet --label io.kubernetes.pod.namespace=kube-system"
+I1117 13:23:40.920705  179365 cri.go:94] found id: "40e8ecbd62b28df9321e50ae26890ac012db91a7010ca90ebc9c31f3679b14ee"
+I1117 13:23:40.920712  179365 cri.go:94] found id: "b42f1ec64942e03c41fe25a2654b35b143467972726ecb2c413fbdbea8f694be"
+I1117 13:23:40.920714  179365 cri.go:94] found id: "9489c6ed1f1670aeb7481a0ef4f5cd7eee8b0f71e976f3d7da570e3903578ef8"
+I1117 13:23:40.920716  179365 cri.go:94] found id: "48ef492a7bc0c67628a19792b03c7060643a17db6b9b526a425ad7f875c52e10"
+I1117 13:23:40.920717  179365 cri.go:94] found id: "d7a1bf5d56bf3cfe38bfcb2cb28b06aa76b33578e772555ce507416f9c7617a4"
+I1117 13:23:40.920719  179365 cri.go:94] found id: "e98ff8f6dd3f9261fa82ed42ce4c6e86fec091c20005d615efd6e3ff37a2f32b"
+I1117 13:23:40.920729  179365 cri.go:94] found id: "612f04e2001b2c0564878c2482df6d28d9227ebb2132335bfda843d730edbc80"
+I1117 13:23:40.920730  179365 cri.go:94] found id: "9b2e007dc432c948b57797c33e206b8413ce651db2497111459f7a95375a7e19"
+I1117 13:23:40.920733  179365 cri.go:94] found id: ""
+I1117 13:23:40.920777  179365 ssh_runner.go:191] Run: sudo runc --root /run/containerd/runc/k8s.io list -f json
+W1117 13:23:40.929707  179365 kubeadm.go:403] unpause failed: list paused: runc: sudo runc --root /run/containerd/runc/k8s.io list -f json: Process exited with status 1
+stdout:
+
+stderr:
+time="2026-11-17T07:23:40Z" level=error msg="open /run/containerd/runc/k8s.io: no such file or directory"
+I1117 13:23:40.929758  179365 ssh_runner.go:191] Run: sudo ls /var/lib/kubelet/kubeadm-flags.env /var/lib/kubelet/config.yaml /var/lib/minikube/etcd
+I1117 13:23:40.936724  179365 kubeadm.go:412] found existing configuration files, will attempt cluster restart
+I1117 13:23:40.936731  179365 kubeadm.go:593] restartPrimaryControlPlane start ...
+I1117 13:23:40.936788  179365 ssh_runner.go:191] Run: sudo test -d /data/minikube
+I1117 13:23:40.943393  179365 kubeadm.go:131] /data/minikube skipping compat symlinks: sudo test -d /data/minikube: Process exited with status 1
+stdout:
+
+stderr:
+I1117 13:23:40.944966  179365 kubeconfig.go:125] found "minikube" server: "https://192.168.49.2:8443"
+I1117 13:23:40.962026  179365 ssh_runner.go:191] Run: sudo diff -u /var/tmp/minikube/kubeadm.yaml /var/tmp/minikube/kubeadm.yaml.new
+I1117 13:23:40.969886  179365 kubeadm.go:630] The running cluster does not require reconfiguration: 192.168.49.2
+I1117 13:23:40.969901  179365 kubeadm.go:597] duration metric: took 33.166997ms to restartPrimaryControlPlane
+I1117 13:23:40.969906  179365 kubeadm.go:398] duration metric: took 70.387297ms to StartCluster
+I1117 13:23:40.969915  179365 settings.go:145] acquiring lock: {Name:mk6a597bee75ce9b5d02dd03ea33ed7df693d173 Timeout:1m0s Delay:500ms}
+I1117 13:23:40.969969  179365 settings.go:153] Updating kubeconfig:  /home/storyteller/.kube/config
+I1117 13:23:40.971681  179365 lock.go:61] WriteFile acquiring /home/storyteller/.kube/config: {Name:mkf1b8101bea4375744cc5ffdd7b8b46bebfcd96 Timeout:1m0s Delay:500ms}
+I1117 13:23:40.972737  179365 start.go:226] Will wait 6m0s for node &{Name: IP:192.168.49.2 Port:8443 KubernetesVersion:v1.36.2 ContainerRuntime:containerd ControlPlane:true Worker:true}
+I1117 13:23:40.972811  179365 config.go:187] Loaded profile config "minikube": Driver=docker, ContainerRuntime=containerd, KubernetesVersion=v1.36.2
+I1117 13:23:40.972987  179365 addons.go:541] enable addons start: toEnable=map[ambassador:false amd-gpu-device-plugin:false auto-pause:false cloud-spanner:false csi-hostpath-driver:false dashboard:false default-storageclass:true efk:false freshpod:false gcp-auth:false gvisor:false headlamp:false inaccel:false ingress:false ingress-dns:false inspektor-gadget:false istio:false istio-provisioner:false kong:false kubeflow:false kubetail:false kubevirt:false logviewer:false metallb:false metrics-server:false nvidia-device-plugin:false nvidia-driver-installer:false nvidia-gpu-device-plugin:false olm:false pod-security-policy:false portainer:false registry:false registry-aliases:false registry-creds:false storage-provisioner:true storage-provisioner-rancher:false traefik:false volcano:false volumesnapshots:false yakd:false]
+I1117 13:23:40.973150  179365 addons.go:71] Setting default-storageclass=true in profile "minikube"
+I1117 13:23:40.973160  179365 addons.go:71] Setting storage-provisioner=true in profile "minikube"
+I1117 13:23:40.973505  179365 addons.go:247] Setting addon storage-provisioner=true in "minikube"
+W1117 13:23:40.973510  179365 addons.go:256] addon storage-provisioner should already be in state true
+I1117 13:23:40.973539  179365 addons_storage_classes.go:34] enableOrDisableStorageClasses default-storageclass=true on "minikube"
+I1117 13:23:40.973543  179365 host.go:67] Checking if "minikube" exists ...
+I1117 13:23:40.973804  179365 cli_runner.go:164] Run: docker container inspect minikube --format={{.State.Status}}
+I1117 13:23:40.974503  179365 cli_runner.go:164] Run: docker container inspect minikube --format={{.State.Status}}
+I1117 13:23:40.977304  179365 out.go:180] 🔎  Verifying Kubernetes components...
+I1117 13:23:40.979107  179365 ssh_runner.go:191] Run: sudo systemctl daemon-reload
+I1117 13:23:40.994749  179365 addons.go:247] Setting addon default-storageclass=true in "minikube"
+W1117 13:23:40.994757  179365 addons.go:256] addon default-storageclass should already be in state true
+I1117 13:23:40.994772  179365 host.go:67] Checking if "minikube" exists ...
+I1117 13:23:40.995089  179365 cli_runner.go:164] Run: docker container inspect minikube --format={{.State.Status}}
+I1117 13:23:40.996832  179365 out.go:180]     ▪ Using image gcr.io/k8s-minikube/storage-provisioner:v5
+I1117 13:23:40.998812  179365 addons.go:444] installing /etc/kubernetes/addons/storage-provisioner.yaml
+I1117 13:23:40.998821  179365 ssh_runner.go:352] scp memory --> /etc/kubernetes/addons/storage-provisioner.yaml (2676 bytes)
+I1117 13:23:40.998889  179365 cli_runner.go:164] Run: docker container inspect -f "'{{(index (index .NetworkSettings.Ports "22/tcp") 0).HostPort}}'" minikube
+I1117 13:23:41.026128  179365 addons.go:444] installing /etc/kubernetes/addons/storageclass.yaml
+I1117 13:23:41.026141  179365 ssh_runner.go:352] scp storageclass/storageclass.yaml --> /etc/kubernetes/addons/storageclass.yaml (271 bytes)
+I1117 13:23:41.026222  179365 cli_runner.go:164] Run: docker container inspect -f "'{{(index (index .NetworkSettings.Ports "22/tcp") 0).HostPort}}'" minikube
+I1117 13:23:41.034417  179365 sshutil.go:53] new ssh client: &{IP:127.0.0.1 Port:32768 SSHKeyPath:/home/storyteller/.minikube/machines/minikube/id_rsa Username:docker}
+I1117 13:23:41.051399  179365 sshutil.go:53] new ssh client: &{IP:127.0.0.1 Port:32768 SSHKeyPath:/home/storyteller/.minikube/machines/minikube/id_rsa Username:docker}
+I1117 13:23:41.085721  179365 ssh_runner.go:191] Run: sudo systemctl start kubelet
+I1117 13:23:41.095827  179365 api_server.go:52] waiting for apiserver process to appear ...
+I1117 13:23:41.095905  179365 ssh_runner.go:191] Run: sudo pgrep -xnf kube-apiserver.*minikube.*
+I1117 13:23:41.217570  179365 ssh_runner.go:191] Run: sudo KUBECONFIG=/var/lib/minikube/kubeconfig /var/lib/minikube/binaries/v1.36.2/kubectl apply -f /etc/kubernetes/addons/storageclass.yaml
+I1117 13:23:41.217622  179365 ssh_runner.go:191] Run: sudo KUBECONFIG=/var/lib/minikube/kubeconfig /var/lib/minikube/binaries/v1.36.2/kubectl apply -f /etc/kubernetes/addons/storage-provisioner.yaml
+W1117 13:23:41.591813  179365 addons.go:491] apply failed, will retry: sudo KUBECONFIG=/var/lib/minikube/kubeconfig /var/lib/minikube/binaries/v1.36.2/kubectl apply -f /etc/kubernetes/addons/storageclass.yaml: Process exited with status 1
+stdout:
+
+stderr:
+error: error validating "/etc/kubernetes/addons/storageclass.yaml": error validating data: failed to download openapi: Get "https://localhost:8443/openapi/v2?timeout=32s": dial tcp [::1]:8443: connect: connection refused; if you choose to ignore these errors, turn validation off with --validate=false
+I1117 13:23:41.591840  179365 retry.go:85] will retry after 200ms: sudo KUBECONFIG=/var/lib/minikube/kubeconfig /var/lib/minikube/binaries/v1.36.2/kubectl apply -f /etc/kubernetes/addons/storageclass.yaml: Process exited with status 1
+stdout:
+
+stderr:
+error: error validating "/etc/kubernetes/addons/storageclass.yaml": error validating data: failed to download openapi: Get "https://localhost:8443/openapi/v2?timeout=32s": dial tcp [::1]:8443: connect: connection refused; if you choose to ignore these errors, turn validation off with --validate=false
+W1117 13:23:41.591902  179365 addons.go:491] apply failed, will retry: sudo KUBECONFIG=/var/lib/minikube/kubeconfig /var/lib/minikube/binaries/v1.36.2/kubectl apply -f /etc/kubernetes/addons/storage-provisioner.yaml: Process exited with status 1
+stdout:
+
+stderr:
+error: error validating "/etc/kubernetes/addons/storage-provisioner.yaml": error validating data: failed to download openapi: Get "https://localhost:8443/openapi/v2?timeout=32s": dial tcp [::1]:8443: connect: connection refused; if you choose to ignore these errors, turn validation off with --validate=false
+I1117 13:23:41.596005  179365 ssh_runner.go:191] Run: sudo pgrep -xnf kube-apiserver.*minikube.*
+I1117 13:23:41.806518  179365 ssh_runner.go:191] Run: sudo KUBECONFIG=/var/lib/minikube/kubeconfig /var/lib/minikube/binaries/v1.36.2/kubectl apply --force -f /etc/kubernetes/addons/storageclass.yaml
+I1117 13:23:41.837585  179365 ssh_runner.go:191] Run: sudo KUBECONFIG=/var/lib/minikube/kubeconfig /var/lib/minikube/binaries/v1.36.2/kubectl apply --force -f /etc/kubernetes/addons/storage-provisioner.yaml
+W1117 13:23:41.860170  179365 addons.go:491] apply failed, will retry: sudo KUBECONFIG=/var/lib/minikube/kubeconfig /var/lib/minikube/binaries/v1.36.2/kubectl apply --force -f /etc/kubernetes/addons/storageclass.yaml: Process exited with status 1
+stdout:
+
+stderr:
+error: error validating "/etc/kubernetes/addons/storageclass.yaml": error validating data: failed to download openapi: Get "https://localhost:8443/openapi/v2?timeout=32s": dial tcp [::1]:8443: connect: connection refused; if you choose to ignore these errors, turn validation off with --validate=false
+W1117 13:23:41.885673  179365 addons.go:491] apply failed, will retry: sudo KUBECONFIG=/var/lib/minikube/kubeconfig /var/lib/minikube/binaries/v1.36.2/kubectl apply --force -f /etc/kubernetes/addons/storage-provisioner.yaml: Process exited with status 1
+stdout:
+
+stderr:
+error: error validating "/etc/kubernetes/addons/storage-provisioner.yaml": error validating data: failed to download openapi: Get "https://localhost:8443/openapi/v2?timeout=32s": dial tcp [::1]:8443: connect: connection refused; if you choose to ignore these errors, turn validation off with --validate=false
+I1117 13:23:42.097003  179365 ssh_runner.go:191] Run: sudo pgrep -xnf kube-apiserver.*minikube.*
+I1117 13:23:42.106677  179365 api_server.go:72] duration metric: took 1.133909177s to wait for apiserver process to appear ...
+I1117 13:23:42.106686  179365 api_server.go:88] waiting for apiserver healthz status ...
+I1117 13:23:42.106696  179365 api_server.go:299] Checking apiserver healthz at https://192.168.49.2:8443/healthz ...
+I1117 13:23:42.106900  179365 api_server.go:315] stopped: https://192.168.49.2:8443/healthz: Get "https://192.168.49.2:8443/healthz": dial tcp 192.168.49.2:8443: connect: connection refused
+I1117 13:23:42.300307  179365 ssh_runner.go:191] Run: sudo KUBECONFIG=/var/lib/minikube/kubeconfig /var/lib/minikube/binaries/v1.36.2/kubectl apply --force -f /etc/kubernetes/addons/storageclass.yaml
+I1117 13:23:42.339238  179365 ssh_runner.go:191] Run: sudo KUBECONFIG=/var/lib/minikube/kubeconfig /var/lib/minikube/binaries/v1.36.2/kubectl apply --force -f /etc/kubernetes/addons/storage-provisioner.yaml
+W1117 13:23:42.348431  179365 addons.go:491] apply failed, will retry: sudo KUBECONFIG=/var/lib/minikube/kubeconfig /var/lib/minikube/binaries/v1.36.2/kubectl apply --force -f /etc/kubernetes/addons/storageclass.yaml: Process exited with status 1
+stdout:
+
+stderr:
+error: error validating "/etc/kubernetes/addons/storageclass.yaml": error validating data: failed to download openapi: Get "https://localhost:8443/openapi/v2?timeout=32s": dial tcp [::1]:8443: connect: connection refused; if you choose to ignore these errors, turn validation off with --validate=false
+W1117 13:23:42.385141  179365 addons.go:491] apply failed, will retry: sudo KUBECONFIG=/var/lib/minikube/kubeconfig /var/lib/minikube/binaries/v1.36.2/kubectl apply --force -f /etc/kubernetes/addons/storage-provisioner.yaml: Process exited with status 1
+stdout:
+
+stderr:
+error: error validating "/etc/kubernetes/addons/storage-provisioner.yaml": error validating data: failed to download openapi: Get "https://localhost:8443/openapi/v2?timeout=32s": dial tcp [::1]:8443: connect: connection refused; if you choose to ignore these errors, turn validation off with --validate=false
+I1117 13:23:42.607351  179365 api_server.go:299] Checking apiserver healthz at https://192.168.49.2:8443/healthz ...
+I1117 13:23:42.607607  179365 api_server.go:315] stopped: https://192.168.49.2:8443/healthz: Get "https://192.168.49.2:8443/healthz": dial tcp 192.168.49.2:8443: connect: connection refused
+I1117 13:23:42.862203  179365 ssh_runner.go:191] Run: sudo KUBECONFIG=/var/lib/minikube/kubeconfig /var/lib/minikube/binaries/v1.36.2/kubectl apply --force -f /etc/kubernetes/addons/storageclass.yaml
+W1117 13:23:42.907117  179365 addons.go:491] apply failed, will retry: sudo KUBECONFIG=/var/lib/minikube/kubeconfig /var/lib/minikube/binaries/v1.36.2/kubectl apply --force -f /etc/kubernetes/addons/storageclass.yaml: Process exited with status 1
+stdout:
+
+stderr:
+error: error validating "/etc/kubernetes/addons/storageclass.yaml": error validating data: failed to download openapi: Get "https://localhost:8443/openapi/v2?timeout=32s": dial tcp [::1]:8443: connect: connection refused; if you choose to ignore these errors, turn validation off with --validate=false
+I1117 13:23:42.914244  179365 ssh_runner.go:191] Run: sudo KUBECONFIG=/var/lib/minikube/kubeconfig /var/lib/minikube/binaries/v1.36.2/kubectl apply --force -f /etc/kubernetes/addons/storage-provisioner.yaml
+W1117 13:23:42.962050  179365 addons.go:491] apply failed, will retry: sudo KUBECONFIG=/var/lib/minikube/kubeconfig /var/lib/minikube/binaries/v1.36.2/kubectl apply --force -f /etc/kubernetes/addons/storage-provisioner.yaml: Process exited with status 1
+stdout:
+
+stderr:
+error: error validating "/etc/kubernetes/addons/storage-provisioner.yaml": error validating data: failed to download openapi: Get "https://localhost:8443/openapi/v2?timeout=32s": dial tcp [::1]:8443: connect: connection refused; if you choose to ignore these errors, turn validation off with --validate=false
+I1117 13:23:43.107233  179365 api_server.go:299] Checking apiserver healthz at https://192.168.49.2:8443/healthz ...
+I1117 13:23:44.066582  179365 ssh_runner.go:191] Run: sudo KUBECONFIG=/var/lib/minikube/kubeconfig /var/lib/minikube/binaries/v1.36.2/kubectl apply --force -f /etc/kubernetes/addons/storage-provisioner.yaml
+I1117 13:23:44.107591  179365 ssh_runner.go:191] Run: sudo KUBECONFIG=/var/lib/minikube/kubeconfig /var/lib/minikube/binaries/v1.36.2/kubectl apply --force -f /etc/kubernetes/addons/storageclass.yaml
+I1117 13:23:44.737030  179365 api_server.go:325] https://192.168.49.2:8443/healthz returned 403:
+{"kind":"Status","apiVersion":"v1","metadata":{},"status":"Failure","message":"forbidden: User \"system:anonymous\" cannot get path \"/healthz\"","reason":"Forbidden","details":{},"code":403}
+W1117 13:23:44.737042  179365 api_server.go:103] status: https://192.168.49.2:8443/healthz returned error 403:
+{"kind":"Status","apiVersion":"v1","metadata":{},"status":"Failure","message":"forbidden: User \"system:anonymous\" cannot get path \"/healthz\"","reason":"Forbidden","details":{},"code":403}
+I1117 13:23:44.737051  179365 api_server.go:299] Checking apiserver healthz at https://192.168.49.2:8443/healthz ...
+I1117 13:23:44.746047  179365 api_server.go:325] https://192.168.49.2:8443/healthz returned 403:
+{"kind":"Status","apiVersion":"v1","metadata":{},"status":"Failure","message":"forbidden: User \"system:anonymous\" cannot get path \"/healthz\"","reason":"Forbidden","details":{},"code":403}
+W1117 13:23:44.746057  179365 api_server.go:103] status: https://192.168.49.2:8443/healthz returned error 403:
+{"kind":"Status","apiVersion":"v1","metadata":{},"status":"Failure","message":"forbidden: User \"system:anonymous\" cannot get path \"/healthz\"","reason":"Forbidden","details":{},"code":403}
+I1117 13:23:45.106928  179365 api_server.go:299] Checking apiserver healthz at https://192.168.49.2:8443/healthz ...
+I1117 13:23:45.110021  179365 api_server.go:325] https://192.168.49.2:8443/healthz returned 500:
+[+]ping ok
+[+]log ok
+[+]loopback-serving-certificate ok
+[+]etcd ok
+[+]poststarthook/start-apiserver-admission-initializer ok
+[+]poststarthook/generic-apiserver-start-informers ok
+[+]poststarthook/priority-and-fairness-config-consumer ok
+[+]poststarthook/priority-and-fairness-filter ok
+[+]poststarthook/storage-object-count-tracker-hook ok
+[+]poststarthook/start-apiextensions-informers ok
+[+]poststarthook/start-apiextensions-controllers ok
+[+]poststarthook/crd-informer-synced ok
+[+]poststarthook/start-system-namespaces-controller ok
+[+]poststarthook/peer-endpoint-reconciler-controller ok
+[+]poststarthook/start-cluster-authentication-info-controller ok
+[+]poststarthook/start-kube-apiserver-identity-lease-controller ok
+[+]poststarthook/start-kube-apiserver-identity-lease-garbage-collector ok
+[+]poststarthook/storage-readiness ok
+[+]poststarthook/start-legacy-token-tracking-controller ok
+[+]poststarthook/start-service-ip-repair-controllers ok
+[-]poststarthook/rbac/bootstrap-roles failed: reason withheld
+[-]poststarthook/scheduling/bootstrap-system-priority-classes failed: reason withheld
+[+]poststarthook/priority-and-fairness-config-producer ok
+[+]poststarthook/bootstrap-controller ok
+[+]poststarthook/start-kubernetes-service-cidr-controller ok
+[+]poststarthook/aggregator-reload-proxy-client-cert ok
+[+]poststarthook/start-kube-aggregator-informers ok
+[+]poststarthook/apiservice-status-local-available-controller ok
+[+]poststarthook/apiservice-status-remote-available-controller ok
+[+]poststarthook/apiservice-registration-controller ok
+[+]poststarthook/apiservice-discovery-controller ok
+[+]poststarthook/kube-apiserver-autoregistration ok
+[+]autoregister-completion ok
+[+]poststarthook/apiservice-openapi-controller ok
+[+]poststarthook/apiservice-openapiv3-controller ok
+healthz check failed
+W1117 13:23:45.110041  179365 api_server.go:103] status: https://192.168.49.2:8443/healthz returned error 500:
+[+]ping ok
+[+]log ok
+[+]loopback-serving-certificate ok
+[+]etcd ok
+[+]poststarthook/start-apiserver-admission-initializer ok
+[+]poststarthook/generic-apiserver-start-informers ok
+[+]poststarthook/priority-and-fairness-config-consumer ok
+[+]poststarthook/priority-and-fairness-filter ok
+[+]poststarthook/storage-object-count-tracker-hook ok
+[+]poststarthook/start-apiextensions-informers ok
+[+]poststarthook/start-apiextensions-controllers ok
+[+]poststarthook/crd-informer-synced ok
+[+]poststarthook/start-system-namespaces-controller ok
+[+]poststarthook/peer-endpoint-reconciler-controller ok
+[+]poststarthook/start-cluster-authentication-info-controller ok
+[+]poststarthook/start-kube-apiserver-identity-lease-controller ok
+[+]poststarthook/start-kube-apiserver-identity-lease-garbage-collector ok
+[+]poststarthook/storage-readiness ok
+[+]poststarthook/start-legacy-token-tracking-controller ok
+[+]poststarthook/start-service-ip-repair-controllers ok
+[-]poststarthook/rbac/bootstrap-roles failed: reason withheld
+[-]poststarthook/scheduling/bootstrap-system-priority-classes failed: reason withheld
+[+]poststarthook/priority-and-fairness-config-producer ok
+[+]poststarthook/bootstrap-controller ok
+[+]poststarthook/start-kubernetes-service-cidr-controller ok
+[+]poststarthook/aggregator-reload-proxy-client-cert ok
+[+]poststarthook/start-kube-aggregator-informers ok
+[+]poststarthook/apiservice-status-local-available-controller ok
+[+]poststarthook/apiservice-status-remote-available-controller ok
+[+]poststarthook/apiservice-registration-controller ok
+[+]poststarthook/apiservice-discovery-controller ok
+[+]poststarthook/kube-apiserver-autoregistration ok
+[+]autoregister-completion ok
+[+]poststarthook/apiservice-openapi-controller ok
+[+]poststarthook/apiservice-openapiv3-controller ok
+healthz check failed
+I1117 13:23:45.122898  179365 ssh_runner.go:230] Completed: sudo KUBECONFIG=/var/lib/minikube/kubeconfig /var/lib/minikube/binaries/v1.36.2/kubectl apply --force -f /etc/kubernetes/addons/storage-provisioner.yaml: (1.056298784s)
+I1117 13:23:45.122928  179365 ssh_runner.go:230] Completed: sudo KUBECONFIG=/var/lib/minikube/kubeconfig /var/lib/minikube/binaries/v1.36.2/kubectl apply --force -f /etc/kubernetes/addons/storageclass.yaml: (1.015326658s)
+I1117 13:23:45.136135  179365 out.go:180] 🌟  Enabled addons: storage-provisioner, default-storageclass
+I1117 13:23:45.141561  179365 addons.go:544] duration metric: took 4.168575393s for enable addons: enabled=[storage-provisioner default-storageclass]
+I1117 13:23:45.607561  179365 api_server.go:299] Checking apiserver healthz at https://192.168.49.2:8443/healthz ...
+I1117 13:23:45.610420  179365 api_server.go:325] https://192.168.49.2:8443/healthz returned 500:
+[+]ping ok
+[+]log ok
+[+]loopback-serving-certificate ok
+[+]etcd ok
+[+]poststarthook/start-apiserver-admission-initializer ok
+[+]poststarthook/generic-apiserver-start-informers ok
+[+]poststarthook/priority-and-fairness-config-consumer ok
+[+]poststarthook/priority-and-fairness-filter ok
+[+]poststarthook/storage-object-count-tracker-hook ok
+[+]poststarthook/start-apiextensions-informers ok
+[+]poststarthook/start-apiextensions-controllers ok
+[+]poststarthook/crd-informer-synced ok
+[+]poststarthook/start-system-namespaces-controller ok
+[+]poststarthook/peer-endpoint-reconciler-controller ok
+[+]poststarthook/start-cluster-authentication-info-controller ok
+[+]poststarthook/start-kube-apiserver-identity-lease-controller ok
+[+]poststarthook/start-kube-apiserver-identity-lease-garbage-collector ok
+[+]poststarthook/storage-readiness ok
+[+]poststarthook/start-legacy-token-tracking-controller ok
+[+]poststarthook/start-service-ip-repair-controllers ok
+[-]poststarthook/rbac/bootstrap-roles failed: reason withheld
+[-]poststarthook/scheduling/bootstrap-system-priority-classes failed: reason withheld
+[+]poststarthook/priority-and-fairness-config-producer ok
+[+]poststarthook/bootstrap-controller ok
+[+]poststarthook/start-kubernetes-service-cidr-controller ok
+[+]poststarthook/aggregator-reload-proxy-client-cert ok
+[+]poststarthook/start-kube-aggregator-informers ok
+[+]poststarthook/apiservice-status-local-available-controller ok
+[+]poststarthook/apiservice-status-remote-available-controller ok
+[+]poststarthook/apiservice-registration-controller ok
+[+]poststarthook/apiservice-discovery-controller ok
+[+]poststarthook/kube-apiserver-autoregistration ok
+[+]autoregister-completion ok
+[+]poststarthook/apiservice-openapi-controller ok
+[+]poststarthook/apiservice-openapiv3-controller ok
+healthz check failed
+W1117 13:23:45.610429  179365 api_server.go:103] status: https://192.168.49.2:8443/healthz returned error 500:
+[+]ping ok
+[+]log ok
+[+]loopback-serving-certificate ok
+[+]etcd ok
+[+]poststarthook/start-apiserver-admission-initializer ok
+[+]poststarthook/generic-apiserver-start-informers ok
+[+]poststarthook/priority-and-fairness-config-consumer ok
+[+]poststarthook/priority-and-fairness-filter ok
+[+]poststarthook/storage-object-count-tracker-hook ok
+[+]poststarthook/start-apiextensions-informers ok
+[+]poststarthook/start-apiextensions-controllers ok
+[+]poststarthook/crd-informer-synced ok
+[+]poststarthook/start-system-namespaces-controller ok
+[+]poststarthook/peer-endpoint-reconciler-controller ok
+[+]poststarthook/start-cluster-authentication-info-controller ok
+[+]poststarthook/start-kube-apiserver-identity-lease-controller ok
+[+]poststarthook/start-kube-apiserver-identity-lease-garbage-collector ok
+[+]poststarthook/storage-readiness ok
+[+]poststarthook/start-legacy-token-tracking-controller ok
+[+]poststarthook/start-service-ip-repair-controllers ok
+[-]poststarthook/rbac/bootstrap-roles failed: reason withheld
+[-]poststarthook/scheduling/bootstrap-system-priority-classes failed: reason withheld
+[+]poststarthook/priority-and-fairness-config-producer ok
+[+]poststarthook/bootstrap-controller ok
+[+]poststarthook/start-kubernetes-service-cidr-controller ok
+[+]poststarthook/aggregator-reload-proxy-client-cert ok
+[+]poststarthook/start-kube-aggregator-informers ok
+[+]poststarthook/apiservice-status-local-available-controller ok
+[+]poststarthook/apiservice-status-remote-available-controller ok
+[+]poststarthook/apiservice-registration-controller ok
+[+]poststarthook/apiservice-discovery-controller ok
+[+]poststarthook/kube-apiserver-autoregistration ok
+[+]autoregister-completion ok
+[+]poststarthook/apiservice-openapi-controller ok
+[+]poststarthook/apiservice-openapiv3-controller ok
+healthz check failed
+I1117 13:23:46.106819  179365 api_server.go:299] Checking apiserver healthz at https://192.168.49.2:8443/healthz ...
+I1117 13:23:46.109715  179365 api_server.go:325] https://192.168.49.2:8443/healthz returned 200:
+ok
+I1117 13:23:46.110284  179365 api_server.go:141] control plane version: v1.36.2
+I1117 13:23:46.110293  179365 api_server.go:131] duration metric: took 4.003603818s to wait for apiserver health ...
+I1117 13:23:46.110300  179365 system_pods.go:43] waiting for kube-system pods to appear ...
+I1117 13:23:46.119151  179365 system_pods.go:59] 8 kube-system pods found
+I1117 13:23:46.119176  179365 system_pods.go:61] "coredns-589f44dc88-qq2nw" [c4065c6b-6ef9-49db-8ff1-780c71dd029d] Running / Ready:ContainersNotReady (containers with unready status: [coredns]) / ContainersReady:ContainersNotReady (containers with unready status: [coredns])
+I1117 13:23:46.119180  179365 system_pods.go:61] "etcd-minikube" [f5e681d1-4e04-4bfd-be6f-237d59652fe7] Running / Ready:ContainersNotReady (containers with unready status: [etcd]) / ContainersReady:ContainersNotReady (containers with unready status: [etcd])
+I1117 13:23:46.119184  179365 system_pods.go:61] "kindnet-6s8hb" [7d1d1759-5224-4c13-b5e4-3de8cf7d6a96] Running
+I1117 13:23:46.119187  179365 system_pods.go:61] "kube-apiserver-minikube" [1fce4908-cad3-47e6-a30f-2b9b775ae082] Running / Ready:ContainersNotReady (containers with unready status: [kube-apiserver]) / ContainersReady:ContainersNotReady (containers with unready status: [kube-apiserver])
+I1117 13:23:46.119189  179365 system_pods.go:61] "kube-controller-manager-minikube" [f514891c-0ecb-4797-8670-f7ea05d41ce2] Running / Ready:ContainersNotReady (containers with unready status: [kube-controller-manager]) / ContainersReady:ContainersNotReady (containers with unready status: [kube-controller-manager])
+I1117 13:23:46.119191  179365 system_pods.go:61] "kube-proxy-qb5dc" [35b306c4-9264-48ca-8b8a-61403b661b92] Running
+I1117 13:23:46.119193  179365 system_pods.go:61] "kube-scheduler-minikube" [7eb50cd0-6e93-4b75-a355-eee64bc50779] Running / Ready:ContainersNotReady (containers with unready status: [kube-scheduler]) / ContainersReady:ContainersNotReady (containers with unready status: [kube-scheduler])
+I1117 13:23:46.119195  179365 system_pods.go:61] "storage-provisioner" [e2f46628-135a-455e-ad8a-194f7c829e42] Running
+I1117 13:23:46.119199  179365 system_pods.go:74] duration metric: took 8.894896ms to wait for pod list to return data ...
+I1117 13:23:46.119207  179365 kubeadm.go:582] duration metric: took 5.146439839s to wait for: map[apiserver:true system_pods:true]
+I1117 13:23:46.119215  179365 node_conditions.go:101] verifying NodePressure condition ...
+I1117 13:23:46.121478  179365 node_conditions.go:121] node storage ephemeral capacity is 459283568Ki
+I1117 13:23:46.121492  179365 node_conditions.go:122] node cpu capacity is 6
+I1117 13:23:46.121499  179365 node_conditions.go:104] duration metric: took 2.282337ms to run NodePressure ...
+I1117 13:23:46.121507  179365 start.go:232] waiting for startup goroutines ...
+I1117 13:23:46.121513  179365 start.go:237] waiting for cluster config update ...
+I1117 13:23:46.121520  179365 start.go:246] writing updated cluster config ...
+I1117 13:23:46.121729  179365 ssh_runner.go:191] Run: rm -f paused
+I1117 13:23:46.168552  179365 start.go:640] kubectl: 1.36.2, cluster: 1.36.2 (minor skew: 0)
+I1117 13:23:46.171319  179365 out.go:180] 🏄  Done! kubectl is now configured to use "minikube" cluster and "default" namespace by default
+
+
+==> container status <==
+CONTAINER           IMAGE               CREATED             STATE               NAME                      ATTEMPT             POD ID              POD                                NAMESPACE
+36a9663c3a1c6       6e38f40d628db       18 minutes ago      Running             storage-provisioner       2                   fe077164e49ee       storage-provisioner                kube-system
+107218e5a5d3f       4626fe10df5b9       18 minutes ago      Running             kindnet-cni               1                   854107d82f305       kindnet-6s8hb                      kube-system
+e2c720714d3c0       38667dd9be96c       18 minutes ago      Running             coredns                   1                   14626d96de24f       coredns-589f44dc88-qq2nw           kube-system
+e1b44aa127bb7       73c5cda3fae3b       18 minutes ago      Running             kube-proxy                1                   bc747ae3def46       kube-proxy-qb5dc                   kube-system
+692a824ab386d       6e38f40d628db       18 minutes ago      Exited              storage-provisioner       1                   fe077164e49ee       storage-provisioner                kube-system
+8e738b6bdc0f0       7aa82b192d72a       19 minutes ago      Running             kube-scheduler            1                   81151bd9d4dcc       kube-scheduler-minikube            kube-system
+db010f27b0394       ee85eb1f0edd2       19 minutes ago      Running             etcd                      1                   7210332c9c772       etcd-minikube                      kube-system
+fb85045e85ac7       9ec369c0ddb96       19 minutes ago      Running             kube-apiserver            1                   3d268b3d0427f       kube-apiserver-minikube            kube-system
+38c33c16ae8fc       dc969b51123a5       19 minutes ago      Running             kube-controller-manager   1                   39dbe98738b36       kube-controller-manager-minikube   kube-system
+40e8ecbd62b28       38667dd9be96c       7 days ago          Exited              coredns                   0                   d4fa169f42694       coredns-589f44dc88-qq2nw           kube-system
+9489c6ed1f167       4626fe10df5b9       7 days ago          Exited              kindnet-cni               0                   6cb422c752876       kindnet-6s8hb                      kube-system
+48ef492a7bc0c       73c5cda3fae3b       7 days ago          Exited              kube-proxy                0                   49ba60edb14b1       kube-proxy-qb5dc                   kube-system
+d7a1bf5d56bf3       dc969b51123a5       7 days ago          Exited              kube-controller-manager   0                   68deed6da2891       kube-controller-manager-minikube   kube-system
+e98ff8f6dd3f9       ee85eb1f0edd2       7 days ago          Exited              etcd                      0                   109ea7be86ce7       etcd-minikube                      kube-system
+612f04e2001b2       7aa82b192d72a       7 days ago          Exited              kube-scheduler            0                   7ae8d526ac1fc       kube-scheduler-minikube            kube-system
+9b2e007dc432c       9ec369c0ddb96       7 days ago          Exited              kube-apiserver            0                   9ac1af1b9ef0b       kube-apiserver-minikube            kube-system
+
+
+==> containerd <==
+Nov 17 07:24:40 minikube containerd[442]: time="2026-11-17T07:24:40.822968730Z" level=info msg="RemovePodSandbox for \"5cf85a9bd50ca0936de2de3272eb2765102c66b7d8f22670f61abdd041084fd0\""
+Nov 17 07:24:40 minikube containerd[442]: time="2026-11-17T07:24:40.822985694Z" level=info msg="Forcibly stopping sandbox \"5cf85a9bd50ca0936de2de3272eb2765102c66b7d8f22670f61abdd041084fd0\""
+Nov 17 07:24:40 minikube containerd[442]: time="2026-11-17T07:24:40.823205042Z" level=info msg="TearDown network for sandbox \"5cf85a9bd50ca0936de2de3272eb2765102c66b7d8f22670f61abdd041084fd0\" successfully"
+Nov 17 07:24:40 minikube containerd[442]: time="2026-11-17T07:24:40.828630950Z" level=info msg="Ensure that sandbox 5cf85a9bd50ca0936de2de3272eb2765102c66b7d8f22670f61abdd041084fd0 in task-service has been cleanup successfully"
+Nov 17 07:24:40 minikube containerd[442]: time="2026-11-17T07:24:40.834620347Z" level=info msg="RemovePodSandbox \"5cf85a9bd50ca0936de2de3272eb2765102c66b7d8f22670f61abdd041084fd0\" returns successfully"
+Nov 17 07:27:54 minikube containerd[442]: time="2026-11-17T07:27:54.925953020Z" level=info msg="No images store for sha256:07547d81953adf954b57ae56a947e07459a35595df98dd5ab93fd8da9942dd90"
+Nov 17 07:27:54 minikube containerd[442]: time="2026-11-17T07:27:54.939114325Z" level=info msg="ImageCreate event name:\"docker.io/library/helpdesk-lite-app:latest\""
+Nov 17 07:27:54 minikube containerd[442]: time="2026-11-17T07:27:54.967992873Z" level=info msg="ImageCreate event name:\"sha256:aa25f054a738d30afc8ce265be68b5f8b762bd58b05554df23b2ab292e299052\"  labels:{key:\"io.cri-containerd.image\"  value:\"managed\"}"
+Nov 17 07:27:54 minikube containerd[442]: time="2026-11-17T07:27:54.968462512Z" level=info msg="ImageUpdate event name:\"docker.io/library/helpdesk-lite-app:latest\"  labels:{key:\"io.cri-containerd.image\"  value:\"managed\"}"
+Nov 17 07:28:41 minikube containerd[442]: time="2026-11-17T07:28:41.469127293Z" level=info msg="container event discarded" container=39dbe98738b36bf8490ea82ec713399b7d6df2278386d0406f0a5971e9d9f65c type=CONTAINER_CREATED_EVENT
+Nov 17 07:28:41 minikube containerd[442]: time="2026-11-17T07:28:41.480481820Z" level=info msg="container event discarded" container=39dbe98738b36bf8490ea82ec713399b7d6df2278386d0406f0a5971e9d9f65c type=CONTAINER_STARTED_EVENT
+Nov 17 07:28:41 minikube containerd[442]: time="2026-11-17T07:28:41.480499328Z" level=info msg="container event discarded" container=3d268b3d0427fd47e7cd21d7392f9c2654a6adcb865c7c8131425a1c976ceb2a type=CONTAINER_CREATED_EVENT
+Nov 17 07:28:41 minikube containerd[442]: time="2026-11-17T07:28:41.480506473Z" level=info msg="container event discarded" container=3d268b3d0427fd47e7cd21d7392f9c2654a6adcb865c7c8131425a1c976ceb2a type=CONTAINER_STARTED_EVENT
+Nov 17 07:28:41 minikube containerd[442]: time="2026-11-17T07:28:41.506655905Z" level=info msg="container event discarded" container=7210332c9c772943ff995bca1a71349e1789a846b74c92e71d0830b54cf9cb17 type=CONTAINER_CREATED_EVENT
+Nov 17 07:28:41 minikube containerd[442]: time="2026-11-17T07:28:41.506677973Z" level=info msg="container event discarded" container=7210332c9c772943ff995bca1a71349e1789a846b74c92e71d0830b54cf9cb17 type=CONTAINER_STARTED_EVENT
+Nov 17 07:28:41 minikube containerd[442]: time="2026-11-17T07:28:41.506684582Z" level=info msg="container event discarded" container=81151bd9d4dcce0e83f7809bd466eae8de1a376a8f70a2ca022dfdb808ba9eac type=CONTAINER_CREATED_EVENT
+Nov 17 07:28:41 minikube containerd[442]: time="2026-11-17T07:28:41.506693531Z" level=info msg="container event discarded" container=81151bd9d4dcce0e83f7809bd466eae8de1a376a8f70a2ca022dfdb808ba9eac type=CONTAINER_STARTED_EVENT
+Nov 17 07:28:41 minikube containerd[442]: time="2026-11-17T07:28:41.557528848Z" level=info msg="container event discarded" container=38c33c16ae8fc6058f275d5b76fa12b5e3c43a0df70897c3c71f518466295a35 type=CONTAINER_CREATED_EVENT
+Nov 17 07:28:41 minikube containerd[442]: time="2026-11-17T07:28:41.574706068Z" level=info msg="container event discarded" container=fb85045e85ac769c3e48a9c6b195e69c75baeb20009e92dd3c6c676d27d7e03a type=CONTAINER_CREATED_EVENT
+Nov 17 07:28:41 minikube containerd[442]: time="2026-11-17T07:28:41.574725858Z" level=info msg="container event discarded" container=db010f27b0394a3a80a57127a46b534f38319a359b1d36fbcad80177170134ac type=CONTAINER_CREATED_EVENT
+Nov 17 07:28:41 minikube containerd[442]: time="2026-11-17T07:28:41.574732574Z" level=info msg="container event discarded" container=8e738b6bdc0f0681cdd2cc0156b37c1f44f1b89f65c78af0f176a7cdc20f72e0 type=CONTAINER_CREATED_EVENT
+Nov 17 07:28:41 minikube containerd[442]: time="2026-11-17T07:28:41.632835723Z" level=info msg="container event discarded" container=38c33c16ae8fc6058f275d5b76fa12b5e3c43a0df70897c3c71f518466295a35 type=CONTAINER_STARTED_EVENT
+Nov 17 07:28:42 minikube containerd[442]: time="2026-11-17T07:28:42.992000778Z" level=info msg="container event discarded" container=fb85045e85ac769c3e48a9c6b195e69c75baeb20009e92dd3c6c676d27d7e03a type=CONTAINER_STARTED_EVENT
+Nov 17 07:28:42 minikube containerd[442]: time="2026-11-17T07:28:42.992038074Z" level=info msg="container event discarded" container=db010f27b0394a3a80a57127a46b534f38319a359b1d36fbcad80177170134ac type=CONTAINER_STARTED_EVENT
+Nov 17 07:28:42 minikube containerd[442]: time="2026-11-17T07:28:42.992045045Z" level=info msg="container event discarded" container=8e738b6bdc0f0681cdd2cc0156b37c1f44f1b89f65c78af0f176a7cdc20f72e0 type=CONTAINER_STARTED_EVENT
+Nov 17 07:28:45 minikube containerd[442]: time="2026-11-17T07:28:45.230312477Z" level=info msg="container event discarded" container=fe077164e49eebe8d97a30b47001570dbe2261ac1267852fca28807fd68d0056 type=CONTAINER_CREATED_EVENT
+Nov 17 07:28:45 minikube containerd[442]: time="2026-11-17T07:28:45.230340724Z" level=info msg="container event discarded" container=fe077164e49eebe8d97a30b47001570dbe2261ac1267852fca28807fd68d0056 type=CONTAINER_STARTED_EVENT
+Nov 17 07:28:45 minikube containerd[442]: time="2026-11-17T07:28:45.245598109Z" level=info msg="container event discarded" container=bc747ae3def468a8459a07eec591d02e6934779f76336d4f319135efe4914937 type=CONTAINER_CREATED_EVENT
+Nov 17 07:28:45 minikube containerd[442]: time="2026-11-17T07:28:45.245625470Z" level=info msg="container event discarded" container=bc747ae3def468a8459a07eec591d02e6934779f76336d4f319135efe4914937 type=CONTAINER_STARTED_EVENT
+Nov 17 07:28:45 minikube containerd[442]: time="2026-11-17T07:28:45.262854826Z" level=info msg="container event discarded" container=692a824ab386d1a6f1c3fa4dfba73c3d4ab221daea235da2abb40de2a8cc4a78 type=CONTAINER_CREATED_EVENT
+Nov 17 07:28:45 minikube containerd[442]: time="2026-11-17T07:28:45.291653842Z" level=info msg="container event discarded" container=e1b44aa127bb7e464efe98eec40f36304926193e1b51e27b3d04b2c39503610d type=CONTAINER_CREATED_EVENT
+Nov 17 07:28:45 minikube containerd[442]: time="2026-11-17T07:28:45.303912642Z" level=info msg="container event discarded" container=692a824ab386d1a6f1c3fa4dfba73c3d4ab221daea235da2abb40de2a8cc4a78 type=CONTAINER_STARTED_EVENT
+Nov 17 07:28:45 minikube containerd[442]: time="2026-11-17T07:28:45.386374584Z" level=info msg="container event discarded" container=e1b44aa127bb7e464efe98eec40f36304926193e1b51e27b3d04b2c39503610d type=CONTAINER_STARTED_EVENT
+Nov 17 07:28:45 minikube containerd[442]: time="2026-11-17T07:28:45.427611345Z" level=info msg="container event discarded" container=14626d96de24f45b64f88e0632bb147cb436c12a7947b78f8d7e0b39c9a81514 type=CONTAINER_CREATED_EVENT
+Nov 17 07:28:45 minikube containerd[442]: time="2026-11-17T07:28:45.427636475Z" level=info msg="container event discarded" container=14626d96de24f45b64f88e0632bb147cb436c12a7947b78f8d7e0b39c9a81514 type=CONTAINER_STARTED_EVENT
+Nov 17 07:28:45 minikube containerd[442]: time="2026-11-17T07:28:45.499938490Z" level=info msg="container event discarded" container=e2c720714d3c0a901ac84684c41821247e5b3c272dfccb066ef89da8592449d6 type=CONTAINER_CREATED_EVENT
+Nov 17 07:28:45 minikube containerd[442]: time="2026-11-17T07:28:45.499964159Z" level=info msg="container event discarded" container=854107d82f30525e69ba9bdb337171dc9637f9c5b7201c77de8f167b5b46a9ee type=CONTAINER_CREATED_EVENT
+Nov 17 07:28:45 minikube containerd[442]: time="2026-11-17T07:28:45.499971491Z" level=info msg="container event discarded" container=854107d82f30525e69ba9bdb337171dc9637f9c5b7201c77de8f167b5b46a9ee type=CONTAINER_STARTED_EVENT
+Nov 17 07:28:45 minikube containerd[442]: time="2026-11-17T07:28:45.548605771Z" level=info msg="container event discarded" container=e2c720714d3c0a901ac84684c41821247e5b3c272dfccb066ef89da8592449d6 type=CONTAINER_STARTED_EVENT
+Nov 17 07:28:45 minikube containerd[442]: time="2026-11-17T07:28:45.548639550Z" level=info msg="container event discarded" container=107218e5a5d3f2a5d119c35454e403d74cd3cb10b61416a3870c4b9aa70fe77a type=CONTAINER_CREATED_EVENT
+Nov 17 07:28:45 minikube containerd[442]: time="2026-11-17T07:28:45.679922682Z" level=info msg="container event discarded" container=107218e5a5d3f2a5d119c35454e403d74cd3cb10b61416a3870c4b9aa70fe77a type=CONTAINER_STARTED_EVENT
+Nov 17 07:29:15 minikube containerd[442]: time="2026-11-17T07:29:15.512828366Z" level=info msg="container event discarded" container=692a824ab386d1a6f1c3fa4dfba73c3d4ab221daea235da2abb40de2a8cc4a78 type=CONTAINER_STOPPED_EVENT
+Nov 17 07:29:16 minikube containerd[442]: time="2026-11-17T07:29:16.063929497Z" level=info msg="container event discarded" container=b42f1ec64942e03c41fe25a2654b35b143467972726ecb2c413fbdbea8f694be type=CONTAINER_DELETED_EVENT
+Nov 17 07:29:26 minikube containerd[442]: time="2026-11-17T07:29:26.799721239Z" level=info msg="RunPodSandbox for name:\"helpdesk-light-nestjs-app-7d8c4b8f94-mv7l5\"  uid:\"6ac184cd-a025-4b58-b219-b551c8fd3ee1\"  namespace:\"default\""
+Nov 17 07:29:26 minikube containerd[442]: time="2026-11-17T07:29:26.803481693Z" level=info msg="RunPodSandbox for name:\"helpdesk-light-nestjs-app-7d8c4b8f94-jh96g\"  uid:\"abe17351-c934-47ff-9dc6-187d38ce6271\"  namespace:\"default\""
+Nov 17 07:29:26 minikube containerd[442]: time="2026-11-17T07:29:26.857076246Z" level=info msg="connecting to shim 85b1346f439eb0b3e25ec18c6d5b1caa4f1fe571a546113c6a2b11ac3a8a73fd" address="unix:///run/containerd/s/f991749c91252b865393750c984af6ead02b0a27084cbb68207d13b6883a174f" namespace=k8s.io protocol=ttrpc version=3
+Nov 17 07:29:26 minikube containerd[442]: time="2026-11-17T07:29:26.862654510Z" level=info msg="connecting to shim 3c33206ea85ca0803d408813a99e9dd3354a3e0b59cb070e5172d4986fb96d4f" address="unix:///run/containerd/s/464de458c23205abbd77fc9f4508b963850c40883e3d6ac011f0eca9c35d3295" namespace=k8s.io protocol=ttrpc version=3
+Nov 17 07:29:26 minikube containerd[442]: time="2026-11-17T07:29:26.886161964Z" level=info msg="container event discarded" container=36a9663c3a1c647195adae28ddb00bbd1b8f825bb689fbf65fe65cdde6e9dd43 type=CONTAINER_CREATED_EVENT
+Nov 17 07:29:26 minikube containerd[442]: time="2026-11-17T07:29:26.912729407Z" level=info msg="RunPodSandbox for name:\"helpdesk-light-nestjs-app-7d8c4b8f94-mv7l5\"  uid:\"6ac184cd-a025-4b58-b219-b551c8fd3ee1\"  namespace:\"default\" returns sandbox id \"85b1346f439eb0b3e25ec18c6d5b1caa4f1fe571a546113c6a2b11ac3a8a73fd\""
+Nov 17 07:29:26 minikube containerd[442]: time="2026-11-17T07:29:26.916009062Z" level=info msg="RunPodSandbox for name:\"helpdesk-light-nestjs-app-7d8c4b8f94-jh96g\"  uid:\"abe17351-c934-47ff-9dc6-187d38ce6271\"  namespace:\"default\" returns sandbox id \"3c33206ea85ca0803d408813a99e9dd3354a3e0b59cb070e5172d4986fb96d4f\""
+Nov 17 07:29:26 minikube containerd[442]: time="2026-11-17T07:29:26.921336067Z" level=info msg="container event discarded" container=36a9663c3a1c647195adae28ddb00bbd1b8f825bb689fbf65fe65cdde6e9dd43 type=CONTAINER_STARTED_EVENT
+Nov 17 07:29:40 minikube containerd[442]: time="2026-11-17T07:29:40.843480943Z" level=info msg="container event discarded" container=5cf85a9bd50ca0936de2de3272eb2765102c66b7d8f22670f61abdd041084fd0 type=CONTAINER_DELETED_EVENT
+Nov 17 07:34:26 minikube containerd[442]: time="2026-11-17T07:34:26.923506144Z" level=info msg="container event discarded" container=85b1346f439eb0b3e25ec18c6d5b1caa4f1fe571a546113c6a2b11ac3a8a73fd type=CONTAINER_CREATED_EVENT
+Nov 17 07:34:26 minikube containerd[442]: time="2026-11-17T07:34:26.923545599Z" level=info msg="container event discarded" container=85b1346f439eb0b3e25ec18c6d5b1caa4f1fe571a546113c6a2b11ac3a8a73fd type=CONTAINER_STARTED_EVENT
+Nov 17 07:34:26 minikube containerd[442]: time="2026-11-17T07:34:26.923553555Z" level=info msg="container event discarded" container=3c33206ea85ca0803d408813a99e9dd3354a3e0b59cb070e5172d4986fb96d4f type=CONTAINER_CREATED_EVENT
+Nov 17 07:34:26 minikube containerd[442]: time="2026-11-17T07:34:26.923560866Z" level=info msg="container event discarded" container=3c33206ea85ca0803d408813a99e9dd3354a3e0b59cb070e5172d4986fb96d4f type=CONTAINER_STARTED_EVENT
+Nov 17 07:38:03 minikube containerd[442]: time="2026-11-17T07:38:03.319581142Z" level=info msg="No images store for sha256:76765113a67bd651e7f9f31db6c0fb830ea45d6e6f442b239eace08302edc6a6"
+Nov 17 07:38:03 minikube containerd[442]: time="2026-11-17T07:38:03.321564813Z" level=info msg="ImageUpdate event name:\"docker.io/library/helpdesk-lite-app:latest\""
+Nov 17 07:38:03 minikube containerd[442]: time="2026-11-17T07:38:03.328036202Z" level=info msg="ImageCreate event name:\"sha256:85587f3262acab0dbefe6a9615b809f10b272522c969f5ac092aa2ff927f1da5\"  labels:{key:\"io.cri-containerd.image\"  value:\"managed\"}"
+Nov 17 07:38:03 minikube containerd[442]: time="2026-11-17T07:38:03.328624360Z" level=info msg="ImageUpdate event name:\"docker.io/library/helpdesk-lite-app:latest\"  labels:{key:\"io.cri-containerd.image\"  value:\"managed\"}"
+
+
+==> coredns [40e8ecbd62b28df9321e50ae26890ac012db91a7010ca90ebc9c31f3679b14ee] <==
+maxprocs: Leaving GOMAXPROCS=6: CPU quota undefined
+.:53
+[INFO] plugin/reload: Running configuration SHA512 = 9e2996f8cb67ac53e0259ab1f8d615d07d1beb0bd07e6a1e39769c3bf486a905bb991cc47f8d2f14d0d3a90a87dfc625a0b4c524fed169d8158c40657c0694b1
+CoreDNS-1.14.2
+linux/amd64, go1.26.1, dd1df4f
+[INFO] 127.0.0.1:35874 - 11551 "HINFO IN 1731730336086348394.4551465607431770960. udp 57 false 512" NXDOMAIN qr,rd,ra 132 0.051449618s
+
+
+==> coredns [e2c720714d3c0a901ac84684c41821247e5b3c272dfccb066ef89da8592449d6] <==
+maxprocs: Leaving GOMAXPROCS=6: CPU quota undefined
+[INFO] plugin/kubernetes: waiting for Kubernetes API before starting server
+[INFO] plugin/kubernetes: waiting for Kubernetes API before starting server
+[INFO] plugin/kubernetes: waiting for Kubernetes API before starting server
+[INFO] plugin/kubernetes: waiting for Kubernetes API before starting server
+[INFO] plugin/kubernetes: waiting for Kubernetes API before starting server
+[INFO] plugin/kubernetes: waiting for Kubernetes API before starting server
+[INFO] plugin/kubernetes: waiting for Kubernetes API before starting server
+[INFO] plugin/kubernetes: waiting for Kubernetes API before starting server
+[INFO] plugin/kubernetes: waiting for Kubernetes API before starting server
+[WARNING] plugin/kubernetes: starting server with unsynced Kubernetes API
+.:53
+[INFO] plugin/reload: Running configuration SHA512 = 9e2996f8cb67ac53e0259ab1f8d615d07d1beb0bd07e6a1e39769c3bf486a905bb991cc47f8d2f14d0d3a90a87dfc625a0b4c524fed169d8158c40657c0694b1
+CoreDNS-1.14.2
+linux/amd64, go1.26.1, dd1df4f
+[INFO] 127.0.0.1:46780 - 481 "HINFO IN 2728651264921993131.3990848396983067543. udp 57 false 512" NXDOMAIN qr,rd,ra 132 0.048238175s
+[INFO] plugin/ready: Plugins not ready: "kubernetes"
+[INFO] plugin/ready: Plugins not ready: "kubernetes"
+[INFO] plugin/ready: Plugins not ready: "kubernetes"
+
+
+==> describe nodes <==
+Name:               minikube
+Roles:              control-plane
+Labels:             beta.kubernetes.io/arch=amd64
+                    beta.kubernetes.io/os=linux
+                    kubernetes.io/arch=amd64
+                    kubernetes.io/hostname=minikube
+                    kubernetes.io/os=linux
+                    minikube.k8s.io/commit=7a9f6a841470a207de8cf4bafcccee0969d8ba10
+                    minikube.k8s.io/name=minikube
+                    minikube.k8s.io/primary=true
+                    minikube.k8s.io/updated_at=2026_11_09T19_26_18_0700
+                    minikube.k8s.io/version=v1.39.0
+                    node-role.kubernetes.io/control-plane=
+                    node.kubernetes.io/exclude-from-external-load-balancers=
+Annotations:        node.alpha.kubernetes.io/ttl: 0
+                    volumes.kubernetes.io/controller-managed-attach-detach: true
+CreationTimestamp:  Mon, 09 Nov 2026 13:26:15 +0000
+Taints:             <none>
+Unschedulable:      false
+Lease:
+  HolderIdentity:  minikube
+  AcquireTime:     <unset>
+  RenewTime:       Tue, 17 Nov 2026 07:42:39 +0000
+Conditions:
+  Type             Status  LastHeartbeatTime                 LastTransitionTime                Reason                       Message
+  ----             ------  -----------------                 ------------------                ------                       -------
+  MemoryPressure   False   Tue, 17 Nov 2026 07:40:55 +0000   Mon, 09 Nov 2026 13:26:14 +0000   KubeletHasSufficientMemory   kubelet has sufficient memory available
+  DiskPressure     False   Tue, 17 Nov 2026 07:40:55 +0000   Mon, 09 Nov 2026 13:26:14 +0000   KubeletHasNoDiskPressure     kubelet has no disk pressure
+  PIDPressure      False   Tue, 17 Nov 2026 07:40:55 +0000   Mon, 09 Nov 2026 13:26:14 +0000   KubeletHasSufficientPID      kubelet has sufficient PID available
+  Ready            True    Tue, 17 Nov 2026 07:40:55 +0000   Mon, 09 Nov 2026 13:26:44 +0000   KubeletReady                 kubelet is posting ready status
+Addresses:
+  InternalIP:  192.168.49.2
+  Hostname:    minikube
+Capacity:
+  cpu:                6
+  ephemeral-storage:  459283568Ki
+  hugepages-1Gi:      0
+  hugepages-2Mi:      0
+  memory:             24546932Ki
+  pods:               110
+Allocatable:
+  cpu:                6
+  ephemeral-storage:  459283568Ki
+  hugepages-1Gi:      0
+  hugepages-2Mi:      0
+  memory:             24546932Ki
+  pods:               110
+System Info:
+  Machine ID:                 b7566eefbea02b7ce85821e86a97158b
+  System UUID:                1ed6ac42-23ab-4590-878b-97acb6681c90
+  Boot ID:                    9a15ab77-cce0-456a-97e0-b9701e838954
+  Kernel Version:             7.0.0-43-generic
+  OS Image:                   Debian GNU/Linux 12 (bookworm)
+  Operating System:           linux
+  Architecture:               amd64
+  Container Runtime Version:  containerd://2.3.4
+  Kubelet Version:            v1.36.2
+PodCIDR:                      10.244.0.0/24
+PodCIDRs:                     10.244.0.0/24
+Non-terminated Pods:          (10 in total)
+  Namespace                   Name                                          CPU Requests  CPU Limits  Memory Requests  Memory Limits  Age
+  ---------                   ----                                          ------------  ----------  ---------------  -------------  ---
+  default                     helpdesk-light-nestjs-app-7d8c4b8f94-jh96g    250m (4%)     500m (8%)   256Mi (1%)       512Mi (2%)     13m
+  default                     helpdesk-light-nestjs-app-7d8c4b8f94-mv7l5    250m (4%)     500m (8%)   256Mi (1%)       512Mi (2%)     13m
+  kube-system                 coredns-589f44dc88-qq2nw                      100m (1%)     0 (0%)      70Mi (0%)        170Mi (0%)     7d18h
+  kube-system                 etcd-minikube                                 100m (1%)     0 (0%)      100Mi (0%)       0 (0%)         7d18h
+  kube-system                 kindnet-6s8hb                                 100m (1%)     100m (1%)   50Mi (0%)        50Mi (0%)      7d18h
+  kube-system                 kube-apiserver-minikube                       250m (4%)     0 (0%)      0 (0%)           0 (0%)         7d18h
+  kube-system                 kube-controller-manager-minikube              200m (3%)     0 (0%)      0 (0%)           0 (0%)         7d18h
+  kube-system                 kube-proxy-qb5dc                              0 (0%)        0 (0%)      0 (0%)           0 (0%)         7d18h
+  kube-system                 kube-scheduler-minikube                       100m (1%)     0 (0%)      0 (0%)           0 (0%)         7d18h
+  kube-system                 storage-provisioner                           0 (0%)        0 (0%)      0 (0%)           0 (0%)         7d18h
+Allocated resources:
+  (Total limits may be over 100 percent, i.e., overcommitted.)
+  Resource           Requests     Limits
+  --------           --------     ------
+  cpu                1350m (22%)  1100m (18%)
+  memory             732Mi (3%)   1244Mi (5%)
+  ephemeral-storage  0 (0%)       0 (0%)
+  hugepages-1Gi      0 (0%)       0 (0%)
+  hugepages-2Mi      0 (0%)       0 (0%)
+Events:
+  Type    Reason          Age   From             Message
+  ----    ------          ----  ----             -------
+  Normal  RegisteredNode  18m   node-controller  Node minikube event: Registered Node minikube in Controller
+
+
+==> dmesg <==
+[  +0.000011] nouveau 0000:01:00.0: fifo: PBDMA0: 00000008 [HCE_ILLEGAL_MTHD] ch 3 00001e40 00007c2a
+[  +0.000011] nouveau 0000:01:00.0: fifo: PBDMA0: 00000008 [HCE_ILLEGAL_MTHD] ch 3 00001e48 00007c2a
+[  +0.000011] nouveau 0000:01:00.0: fifo: PBDMA0: 00000008 [HCE_ILLEGAL_MTHD] ch 3 00001e50 00007c2a
+[  +0.000010] nouveau 0000:01:00.0: fifo: PBDMA0: 00000008 [HCE_ILLEGAL_MTHD] ch 3 00001e58 00007c2a
+[  +0.000011] nouveau 0000:01:00.0: fifo: PBDMA0: 00000008 [HCE_ILLEGAL_MTHD] ch 3 00001e60 00007c2a
+[  +0.000014] nouveau 0000:01:00.0: fifo: PBDMA0: 00000008 [HCE_ILLEGAL_MTHD] ch 3 00001e68 00007c2a
+[  +0.000011] nouveau 0000:01:00.0: fifo: PBDMA0: 00000008 [HCE_ILLEGAL_MTHD] ch 3 00001e70 00007c2a
+[  +0.000011] nouveau 0000:01:00.0: fifo: PBDMA0: 00000008 [HCE_ILLEGAL_MTHD] ch 3 00001e78 00007c2a
+[  +0.000012] nouveau 0000:01:00.0: fifo: PBDMA0: 00000008 [HCE_ILLEGAL_MTHD] ch 3 00001e80 00007c2a
+[  +0.000011] nouveau 0000:01:00.0: fifo: PBDMA0: 00000008 [HCE_ILLEGAL_MTHD] ch 3 00001e88 00007c2a
+[  +0.000011] nouveau 0000:01:00.0: fifo: PBDMA0: 00000008 [HCE_ILLEGAL_MTHD] ch 3 00001e90 00007c2a
+[  +0.000011] nouveau 0000:01:00.0: fifo: PBDMA0: 00000008 [HCE_ILLEGAL_MTHD] ch 3 00001e98 00007c2a
+[  +0.000010] nouveau 0000:01:00.0: fifo: PBDMA0: 00000008 [HCE_ILLEGAL_MTHD] ch 3 00001ea0 00007c2a
+[  +0.000011] nouveau 0000:01:00.0: fifo: PBDMA0: 00000008 [HCE_ILLEGAL_MTHD] ch 3 00001ea8 00007c2a
+[  +0.000011] nouveau 0000:01:00.0: fifo: PBDMA0: 00000008 [HCE_ILLEGAL_MTHD] ch 3 00001eb0 00007c2a
+[  +0.000011] nouveau 0000:01:00.0: fifo: PBDMA0: 00000008 [HCE_ILLEGAL_MTHD] ch 3 00001eb8 00007c2a
+[  +0.000011] nouveau 0000:01:00.0: fifo: PBDMA0: 00000008 [HCE_ILLEGAL_MTHD] ch 3 00001ec0 00007c2a
+[  +0.000011] nouveau 0000:01:00.0: fifo: PBDMA0: 00000008 [HCE_ILLEGAL_MTHD] ch 3 00001ec8 00007c2a
+[  +0.000011] nouveau 0000:01:00.0: fifo: PBDMA0: 00000008 [HCE_ILLEGAL_MTHD] ch 3 00001ed0 00007c2a
+[  +0.000011] nouveau 0000:01:00.0: fifo: PBDMA0: 00000008 [HCE_ILLEGAL_MTHD] ch 3 00001ed8 00007c2a
+[  +0.000011] nouveau 0000:01:00.0: fifo: PBDMA0: 00000008 [HCE_ILLEGAL_MTHD] ch 3 00001ee0 00007c2a
+[  +0.000010] nouveau 0000:01:00.0: fifo: PBDMA0: 00000008 [HCE_ILLEGAL_MTHD] ch 3 00001ee8 00007c2a
+[  +0.000011] nouveau 0000:01:00.0: fifo: PBDMA0: 00000008 [HCE_ILLEGAL_MTHD] ch 3 00001ef0 00007c2a
+[  +0.000011] nouveau 0000:01:00.0: fifo: PBDMA0: 00000008 [HCE_ILLEGAL_MTHD] ch 3 00001ef8 00007c2a
+[  +0.000011] nouveau 0000:01:00.0: fifo: PBDMA0: 00000008 [HCE_ILLEGAL_MTHD] ch 3 00001f00 00007c2a
+[  +0.000011] nouveau 0000:01:00.0: fifo: PBDMA0: 00000008 [HCE_ILLEGAL_MTHD] ch 3 00001f08 00007c2a
+[  +0.000011] nouveau 0000:01:00.0: fifo: PBDMA0: 00000008 [HCE_ILLEGAL_MTHD] ch 3 00001f10 00007c2a
+[  +0.000011] nouveau 0000:01:00.0: fifo: PBDMA0: 00000008 [HCE_ILLEGAL_MTHD] ch 3 00001f18 00007c2a
+[  +0.000010] nouveau 0000:01:00.0: fifo: PBDMA0: 00000008 [HCE_ILLEGAL_MTHD] ch 3 00001f20 00007c2a
+[  +0.000011] nouveau 0000:01:00.0: fifo: PBDMA0: 00000008 [HCE_ILLEGAL_MTHD] ch 3 00001f28 00007c2a
+[  +0.000011] nouveau 0000:01:00.0: fifo: PBDMA0: 00000008 [HCE_ILLEGAL_MTHD] ch 3 00001f30 00007c2a
+[  +0.000011] nouveau 0000:01:00.0: fifo: PBDMA0: 00000008 [HCE_ILLEGAL_MTHD] ch 3 00001f38 00007c2a
+[  +0.000011] nouveau 0000:01:00.0: fifo: PBDMA0: 00000008 [HCE_ILLEGAL_MTHD] ch 3 00001f40 00007c2a
+[  +0.000011] nouveau 0000:01:00.0: fifo: PBDMA0: 00000008 [HCE_ILLEGAL_MTHD] ch 3 00001f48 00007c2a
+[  +0.000011] nouveau 0000:01:00.0: fifo: PBDMA0: 00000008 [HCE_ILLEGAL_MTHD] ch 3 00001f50 00007c2a
+[  +0.000010] nouveau 0000:01:00.0: fifo: PBDMA0: 00000008 [HCE_ILLEGAL_MTHD] ch 3 00001f58 00007c2a
+[  +0.000011] nouveau 0000:01:00.0: fifo: PBDMA0: 00000008 [HCE_ILLEGAL_MTHD] ch 3 00001f60 00007c2a
+[  +0.000011] nouveau 0000:01:00.0: fifo: PBDMA0: 00000008 [HCE_ILLEGAL_MTHD] ch 3 00001f68 00007c2a
+[  +0.000011] nouveau 0000:01:00.0: fifo: PBDMA0: 00000008 [HCE_ILLEGAL_MTHD] ch 3 00001f70 00007c2a
+[  +0.000011] nouveau 0000:01:00.0: fifo: PBDMA0: 00000008 [HCE_ILLEGAL_MTHD] ch 3 00001f78 00007c2a
+[  +0.000010] nouveau 0000:01:00.0: fifo: PBDMA0: 00000008 [HCE_ILLEGAL_MTHD] ch 3 00001f80 00007c2a
+[  +0.000011] nouveau 0000:01:00.0: fifo: PBDMA0: 00000008 [HCE_ILLEGAL_MTHD] ch 3 00001f88 00007c2a
+[  +0.000011] nouveau 0000:01:00.0: fifo: PBDMA0: 00000008 [HCE_ILLEGAL_MTHD] ch 3 00001f90 00007c2a
+[  +0.000011] nouveau 0000:01:00.0: fifo: PBDMA0: 00000008 [HCE_ILLEGAL_MTHD] ch 3 00001f98 00007c2a
+[  +0.000011] nouveau 0000:01:00.0: fifo: PBDMA0: 00000008 [HCE_ILLEGAL_MTHD] ch 3 00001fa0 00007c2a
+[  +0.000011] nouveau 0000:01:00.0: fifo: PBDMA0: 00000008 [HCE_ILLEGAL_MTHD] ch 3 00001fa8 00007c2a
+[  +0.000011] nouveau 0000:01:00.0: fifo: PBDMA0: 00000008 [HCE_ILLEGAL_MTHD] ch 3 00001fb0 00007c2a
+[  +0.000011] nouveau 0000:01:00.0: fifo: PBDMA0: 00000008 [HCE_ILLEGAL_MTHD] ch 3 00001fb8 00007c2a
+[  +0.000011] nouveau 0000:01:00.0: fifo: PBDMA0: 00000008 [HCE_ILLEGAL_MTHD] ch 3 00001fc0 00007c2a
+[  +0.000010] nouveau 0000:01:00.0: fifo: PBDMA0: 00000008 [HCE_ILLEGAL_MTHD] ch 3 00001fc8 00007c2a
+[  +0.000012] nouveau 0000:01:00.0: fifo: PBDMA0: 00000008 [HCE_ILLEGAL_MTHD] ch 3 00001fd0 00007c2a
+[  +0.000010] nouveau 0000:01:00.0: fifo: PBDMA0: 00000008 [HCE_ILLEGAL_MTHD] ch 3 00001fd8 00007c2a
+[  +0.000011] nouveau 0000:01:00.0: fifo: PBDMA0: 00000008 [HCE_ILLEGAL_MTHD] ch 3 00001fe0 00007c2a
+[  +0.000011] nouveau 0000:01:00.0: fifo: PBDMA0: 00000008 [HCE_ILLEGAL_MTHD] ch 3 00001fe8 00007c2a
+[  +0.000010] nouveau 0000:01:00.0: fifo: PBDMA0: 00040000 [PBENTRY] ch 3 [007fb2c000 Renderer[96189]] subc 4 mthd 3ff4 data 2df88b30
+[  +0.000003] nouveau 0000:01:00.0: fifo:000000:0003:0003:[Renderer[96189]] errored - disabling channel
+[  +0.000004] nouveau 0000:01:00.0: Renderer[96094]: channel 3 killed!
+[  +0.000020] nouveau 0000:01:00.0: fifo: PBDMA0: 00000008 [HCE_ILLEGAL_MTHD] ch 3 00001ff0 00007c2a
+[Nov16 12:40] workqueue: nouveau_display_hpd_work [nouveau] hogged CPU for >10000us 5 times, consider switching to WQ_UNBOUND
+[Nov16 16:41] workqueue: nouveau_display_hpd_work [nouveau] hogged CPU for >10000us 7 times, consider switching to WQ_UNBOUND
+
+
+==> etcd [db010f27b0394a3a80a57127a46b534f38319a359b1d36fbcad80177170134ac] <==
